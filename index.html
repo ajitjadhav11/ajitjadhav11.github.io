@@ -140,3 +140,949 @@
       display: flex;
       align-items: center;
       gap: 10px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 5px;
+      height: 22px;
+      border-radius: 4px;
+      background: var(--primary);
+      display: inline-block;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 40px 36px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #e0f2fe;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .hero-role {
+      font-size: 1.12rem;
+      color: #bfdbfe;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero-summary {
+      max-width: 850px;
+      color: #e2e8f0;
+      font-size: 0.97rem;
+      margin-bottom: 24px;
+    }
+
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .contact-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 0.87rem;
+      font-weight: 500;
+    }
+
+    .contact-pill:hover {
+      background: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+    }
+
+    /* KPI Metrics Strip */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 16px;
+      margin-bottom: 42px;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .metric-value {
+      font-size: 1.42rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .metric-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    /* Filter Bars */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .skill-card.hidden,
+    .project-card.hidden {
+      display: none;
+    }
+
+    .skill-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.81rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 7px;
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .project-card h3 {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .status-badge {
+      flex-shrink: 0;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border: 1px solid var(--amber-border);
+    }
+
+    .project-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .stack-pill {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #ccfbf1;
+      font-size: 0.77rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .project-card ul,
+    .exp-card ul {
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .project-card li,
+    .exp-card li {
+      margin-bottom: 6px;
+    }
+
+    .project-link {
+      font-size: 0.87rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Experience */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .exp-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .exp-role {
+      font-size: 1.07rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .exp-org {
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .exp-date {
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-size: 0.81rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Education, Certifications & Awards */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .info-card h3 {
+      margin-bottom: 14px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .edu-item {
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .edu-item:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: none;
+    }
+
+    .edu-degree {
+      font-weight: 700;
+      font-size: 0.99rem;
+      color: var(--text);
+    }
+
+    .edu-school {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .cert-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cert-list li {
+      padding-left: 14px;
+      border-left: 3px solid var(--accent);
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .cert-sub {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .award-box {
+      margin-top: 16px;
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+      background: var(--surface);
+    }
+
+    /* Print / Save PDF */
+    @media print {
+      header,
+      .filter-bar,
+      .btn-print {
+        display: none !important;
+      }
+
+      body {
+        background: #ffffff;
+        color: #000000;
+      }
+
+      .hero {
+        background: #0f172a !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 24px;
+      }
+
+      .skill-card.hidden,
+      .project-card.hidden {
+        display: flex !important;
+      }
+
+      .skill-card.hidden {
+        display: block !important;
+      }
+
+      .metric-card,
+      .skill-card,
+      .project-card,
+      .exp-card,
+      .info-card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding: 28px 22px;
+      }
+
+      nav {
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body oncontextmenu="return false;" oncopy="return false;" oncut="return false;" ondragstart="return false;">
+
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">Ajit <span>Jadhav</span></div>
+      <nav aria-label="Primary Navigation">
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#credentials">Credentials</a>
+        <button type="button" class="btn-print" onclick="window.print()">Print / Save PDF</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" aria-label="Profile Summary">
+      <div class="hero-badge">Data Analyst &bull; Immediate / Full-Time Opportunities &bull; Pune / Remote</div>
+      <h1>Ajit Jadhav</h1>
+      <div class="hero-role">Data Analyst &mdash; SQL Server &bull; Power BI (DAX / RLS) &bull; Python &bull; Advanced Excel</div>
+      <p class="hero-summary">
+        Analytical and results-driven Data Analyst with an M.Sc. in Physics and 5+ years of corporate experience in financial and real estate data auditing, regulatory compliance validation, quality assurance, and reconciliation at TCS and Yardi. Backed by an Executive Post Graduate Certification in Data Science &amp; AI from iHUB DivyaSampark, IIT Roorkee, with hands-on analytics projects across SQL Server, Azure SQL DirectQuery, Power BI, Python, and Excel. Proven track record in catching cross-system discrepancies, automating reconciliation workflows, and translating messy operational datasets into executive KPI dashboards.
+      </p>
+      <div class="contact-bar">
+        <span class="contact-pill">Pune, Maharashtra, India</span>
+        <a class="contact-pill" href="tel:+919764974958">+91 9764974958</a>
+        <a class="contact-pill" href="mailto:11.ajitj@gmail.com">11.ajitj@gmail.com</a>
+        <a class="contact-pill" href="https://www.linkedin.com/in/ajitjadhav11/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="contact-pill" href="https://github.com/ajitjadhav11" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </section>
+
+    <!-- Highlights -->
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-value">5+ Years</div>
+        <div class="metric-label">Data Auditing, QA &amp; Reconciliation (TCS &amp; Yardi)</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value">9 Projects</div>
+        <div class="metric-label">SQL Server, Power BI, Azure SQL, Python &amp; Excel</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value">IIT Roorkee</div>
+        <div class="metric-label">Executive PG Cert in Data Science &amp; AI (iHUB)</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value">M.Sc. Physics</div>
+        <div class="metric-label">Savitribai Phule Pune University (First Class B.Sc.)</div>
+      </div>
+    </div>
+
+    <!-- Skills -->
+    <section id="skills">
+      <h2 class="section-title">Technical Skills &amp; Core Competencies</h2>
+      <div class="filter-bar" role="tablist" aria-label="Filter technical skills">
+        <button type="button" class="filter-btn active" data-skill-filter="all">All Skills</button>
+        <button type="button" class="filter-btn" data-skill-filter="sql">SQL &amp; Databases</button>
+        <button type="button" class="filter-btn" data-skill-filter="bi">BI &amp; Visualization</button>
+        <button type="button" class="filter-btn" data-skill-filter="python">Python &amp; Analytics</button>
+        <button type="button" class="filter-btn" data-skill-filter="excel">Excel &amp; Data Quality</button>
+        <button type="button" class="filter-btn" data-skill-filter="tools">Platforms &amp; Tools</button>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card" data-skill-cat="sql">
+          <h3>Querying &amp; Databases</h3>
+          <div class="tags">
+            <span class="tag">SQL Server (T-SQL)</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">Azure SQL</span>
+            <span class="tag">DDL / DML</span>
+            <span class="tag">Relational Schema Design</span>
+            <span class="tag">Complex JOINs</span>
+            <span class="tag">Subqueries &amp; CTEs</span>
+            <span class="tag">Window Functions</span>
+            <span class="tag">ROLLUP</span>
+            <span class="tag">Stored Procedures</span>
+            <span class="tag">Triggers</span>
+          </div>
+        </div>
+
+        <div class="skill-card" data-skill-cat="bi">
+          <h3>BI &amp; Data Visualization</h3>
+          <div class="tags">
+            <span class="tag">Microsoft Power BI</span>
+            <span class="tag">DAX Measures</span>
+            <span class="tag">Power Query (ETL)</span>
+            <span class="tag">Star Schema Modeling</span>
+            <span class="tag">Row-Level Security (RLS)</span>
+            <span class="tag">DirectQuery &amp; Data Gateway</span>
+            <span class="tag">Power BI Service</span>
+            <span class="tag">Tableau</span>
+            <span class="tag">Matplotlib</span>
+            <span class="tag">Seaborn</span>
+            <span class="tag">Plotly</span>
+          </div>
+        </div>
+
+        <div class="skill-card" data-skill-cat="python">
+          <h3>Programming &amp; Statistical Analysis</h3>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Pandas</span>
+            <span class="tag">NumPy</span>
+            <span class="tag">Scikit-Learn</span>
+            <span class="tag">R</span>
+            <span class="tag">Exploratory Data Analysis (EDA)</span>
+            <span class="tag">Regression Modeling</span>
+            <span class="tag">Time-Series Forecasting</span>
+            <span class="tag">Hypothesis &amp; Statistical Analysis</span>
+          </div>
+        </div>
+
+        <div class="skill-card" data-skill-cat="excel">
+          <h3>Advanced Excel &amp; Data Governance</h3>
+          <div class="tags">
+            <span class="tag">Pivot Tables</span>
+            <span class="tag">XLOOKUP / VLOOKUP</span>
+            <span class="tag">INDEX / MATCH</span>
+            <span class="tag">Data Validation Rules</span>
+            <span class="tag">Automated Reconciliation</span>
+            <span class="tag">Data Auditing &amp; QA</span>
+            <span class="tag">Root Cause Analysis (RCA)</span>
+            <span class="tag">HUD Compliance Audits</span>
+            <span class="tag">KPI &amp; SLA Tracking</span>
+          </div>
+        </div>
+
+        <div class="skill-card" data-skill-cat="tools">
+          <h3>Tools &amp; Ecosystem</h3>
+          <div class="tags">
+            <span class="tag">SSMS</span>
+            <span class="tag">Git &amp; GitHub</span>
+            <span class="tag">Jupyter Notebook</span>
+            <span class="tag">Apache Spark (Foundations)</span>
+            <span class="tag">Stakeholder Reporting</span>
+            <span class="tag">Data Cleaning &amp; ETL</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <h2 class="section-title">Data Analytics Projects</h2>
+      <div class="filter-bar" role="tablist" aria-label="Filter analytics projects">
+        <button type="button" class="filter-btn active" data-proj-filter="all">All Projects (9)</button>
+        <button type="button" class="filter-btn" data-proj-filter="sql">SQL Server</button>
+        <button type="button" class="filter-btn" data-proj-filter="powerbi">Power BI</button>
+        <button type="button" class="filter-btn" data-proj-filter="python">Python &amp; Excel</button>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card" data-proj-cat="sql">
+          <div>
+            <div class="project-top">
+              <h3>E-Commerce Revenue &amp; Payment Analytics</h3>
+            </div>
+            <div class="project-stack">
+              <span class="stack-pill">SQL Server</span>
+              <span class="stack-pill">T-SQL</span>
+              <span class="stack-pill">Window Functions</span>
+            </div>
+            <ul>
+              <li>Analyzed 100,000+ commercial transaction records in SQL Server using multi-table JOINs, aggregations, and window functions.</li>
+              <li>Identified credit cards as the primary revenue driver and evaluated seasonal sales growth alongside customer installment trends.</li>
+            </ul>
+          </div>
+          <a class="project-link" href="https://github.com/ajitjadhav11/ecommerce-payment-revenue-analytics-sql" target="_blank" rel="noopener noreferrer">View GitHub Repository &rarr;</a>
+        </article>
+
+        <article class="project-card" data-proj-cat="powerbi">
+          <div>
+            <div class="project-top">
+              <h3>State University Admissions &amp; Superstore Shipping Dashboard</h3>
+            </div>
+            <div class="project-stack">
+              <span class="stack-pill">Power BI</span>
+              <span class="stack-pill">DAX</span>
+              <span class="stack-pill">Power Query</span>
+              <span class="stack-pill">Excel</span>
+            </div>
+            <ul>
+              <li>Executed 10+ Power Query ETL steps (append, merge join, pivot/unpivot, split, conditional &amp; index columns) across retail and university datasets.</li>
+              <li>Built top-down and bottom-up executive views using DAX KPIs, geo maps, funnels, scatter plots, and treemaps to uncover shipping cost leakages and funding splits.</li>
+            </ul>
+          </div>
+          <a class="project-link" href="https://github.com/ajitjadhav11" target="_blank" rel="noopener noreferrer">View on GitHub &rarr;</a>
+        </article>
+
+        <article class="project-card" data-proj-cat="powerbi sql">
+          <div>
+            <div class="project-top">
+              <h3>Cloud-Connected Live Sales Dashboard (AdventureWorks)</h3>
+            </div>
+            <div class="project-stack">
+              <span class="stack-pill">Power BI</span>
+              <span class="stack-pill">Azure SQL</span>
+              <span class="stack-pill">DirectQuery</span>
+              <span class="stack-pill">Data Gateway</span>
+            </div>
+            <ul>
+              <li>Architected an end-to-end live reporting pipeline connecting Power BI Desktop to an Azure SQL Database using DirectQuery.</li>
+              <li>Modeled AdventureWorks sales tables into a star schema, deployed to Power BI Service, and configured an On-Premises Data Gateway for live updates.</li>
+            </ul>
+          </div>
+          <a class="project-link" href="https://github.com/ajitjadhav11" target="_blank" rel="noopener noreferrer">View on GitHub &rarr;</a>
+        </article>
+
+        <article class="project-card" data-proj-cat="sql">
+          <div>
+            <div class="project-top">
+              <h3>SQL Capstone: Relational Database Design &amp; Enterprise Analytics</h3>
+            </div>
+            <div class="project-stack">
+              <span class="stack-pill">SQL Server</span>
+              <span class="stack-pill">T-SQL</span>
+              <span class="stack-pill">SSMS</span>
+              <span class="stack-pill">Stored Procedures</span>
+            </div>
+            <ul>
+              <li>Designed a normalized multi-table relational schema from scratch using DDL with primary/foreign keys, reusable Stored Procedures, and audit-logging Triggers.</li>
+              <li>Queried AdventureWorks and 4,200+ row Fact/Product/Location datasets using CTEs, DENSE_RANK, and ROLLUP to analyze MoM revenue, COGS, and state-wise profit.</li>
+            </ul>
+          </div>
+          <a class="project-link" href="https://github.com/ajitjadhav11" target="_blank" rel="noopener noreferrer">View on GitHub &rarr;</a>
+        </article>
+
+        <article class="project-card" data-proj-cat="python">
+          <div>
+            <div class="project-top">
+              <h3>Restaurant Revenue &amp; Operations Trend Analysis</h3>
+            </div>
+            <div class="project-stack">
+              <span class="stack-pill">Python</span>
+              <span class="stack-pill">Pandas</span>
+              <span class="stack-pill">Scikit-Learn</span>
+              <span class="stack-pill">Seaborn</span>
+            </div>
+            <ul>
+              <li>Performed EDA on order volumes, sales, and operational attributes to pinpoint primary revenue drivers and peak operating hours.</li>
+              <li>Built a Linear Regression prediction model achieving <strong>91%+ R&sup2; accuracy</strong> to support staffing and profitability planning.</li>
+            </ul>
+          </div>
+          <a class="project-link" href="https://github.com/ajitjadhav11/Restaurant-Revenue-Prediction" target="_blank" rel="noopener noreferrer">View GitHub Repository &rarr;</a>
+        </article>
+
+        <article class="project-card" data-proj-cat="python">
+          <div>
+            <div class="project-top">
+              <h3>Retail Sales Forecasting &amp; Demand Analysis (Walmart)</h3>
+            </div>
+            <div class="project-stack">
+              <span class="stack-pill">Python</span>
+              <span class="stack-pill">Scikit-Learn</span>
+              <span class="stack-pill">Pandas</span>
+            </div>
+            <ul>
+              <li>Analyzed 6,435 weekly sales records across 45 retail stores to evaluate seasonal spikes and sensitivity to CPI, unemployment rate, fuel price, and temperature.</li>
+              <li>Developed a 12-week store-level regression forecasting model to optimize inventory and supply-demand alignment.</li>
+            </ul>
+          </div>
+          <a class="project-link" href="https://github.com/ajitjadhav11" target="_blank" rel="noopener noreferrer">View on GitHub &rarr;</a>
+        </article>
+
+        <article class="project-card" data-proj-cat="powerbi">
+          <div>
+            <div class="project-top">
+              <h3>Student Spending &amp; Row-Level Security (RLS) BI Solution</h3>
+            </div>
+            <div class="project-stack">
+              <span class="stack-pill">Power BI</span>
+              <span class="stack-pill">RLS</span>
+              <span class="stack-pill">DAX</span>
+              <span class="stack-pill">Power BI Service</span>
+            </div>
+            <ul>
+              <li>Built conditional-formatted tables, age-by-setting matrices, funnel charts, scatter/SandDance visuals, and Q&amp;A views on retail student survey data.</li>
+              <li>Configured role-based Row-Level Security (Rural vs. Urban/Suburban managers) and scheduled 6x daily cloud refreshes in Power BI Service.</li>
+            </ul>
+          </div>
+          <a class="project-link" href="https://github.com/ajitjadhav11" target="_blank" rel="noopener noreferrer">View on GitHub &rarr;</a>
+        </article>
+
+        <article class="project-card" data-proj-cat="sql powerbi">
+          <div>
+            <div class="project-top">
+              <h3>Auto Loan Risk &amp; LTV Portfolio Analysis</h3>
+              <span class="status-badge">In Progress</span>
+            </div>
+            <div class="project-stack">
+              <span class="stack-pill">SQL Server</span>
+              <span class="stack-pill">T-SQL</span>
+              <span class="stack-pill">Power BI</span>
+            </div>
+            <ul>
+              <li>Analyzing a 20,000-loan auto lending portfolio to quantify how Loan-to-Value (LTV), credit score, and debt-to-income ratio relate to default risk.</li>
+              <li>Cleaning duplicates, nulls, and invalid LTV values in T-SQL and building a Power BI risk dashboard with KPI cards, risk heatmaps, and branch drill-downs.</li>
+            </ul>
+          </div>
+          <a class="project-link" href="https://github.com/ajitjadhav11" target="_blank" rel="noopener noreferrer">Follow on GitHub &rarr;</a>
+        </article>
+
+        <article class="project-card" data-proj-cat="python">
+          <div>
+            <div class="project-top">
+              <h3>Data Quality &amp; Tenant Reconciliation Audit</h3>
+              <span class="status-badge">In Progress</span>
+            </div>
+            <div class="project-stack">
+              <span class="stack-pill">Python</span>
+              <span class="stack-pill">Pandas</span>
+              <span class="stack-pill">Excel</span>
+            </div>
+            <ul>
+              <li>Building an automated Pandas reconciliation workflow comparing two multi-system tenant datasets to flag duplicates, missing values, invalid dates, and mismatches.</li>
+              <li>Generating a formatted Excel exceptions report with error counts by rule category and an overall Data Quality Score.</li>
+            </ul>
+          </div>
+          <a class="project-link" href="https://github.com/ajitjadhav11" target="_blank" rel="noopener noreferrer">Follow on GitHub &rarr;</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+      <h2 class="section-title">Professional Experience</h2>
+      <div class="timeline">
+        <article class="exp-card">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">Data Analytics / Data Science Intern</div>
+              <div class="exp-org">Intellipaat Software Solutions Pvt. Ltd. &bull; Pune, India (Remote)</div>
+            </div>
+            <span class="exp-date">Apr 2025 &ndash; Apr 2026</span>
+          </div>
+          <ul>
+            <li>Extracted, cleaned, and transformed large structured datasets using Python (Pandas, NumPy) and SQL Server to improve reporting readiness and analytical accuracy.</li>
+            <li>Designed and deployed interactive Power BI dashboards with DAX calculations, Power Query ETL, and Row-Level Security (RLS) to automate recurring KPI reporting.</li>
+            <li>Established DirectQuery connections between Azure SQL Database and Power BI Desktop, configuring Power BI Service dashboards and On-Premises Data Gateways.</li>
+            <li>Implemented automated SQL Stored Procedures, Triggers, and analytical queries to streamline recurring metric extraction and real-time alert workflows.</li>
+          </ul>
+        </article>
+
+        <article class="exp-card">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">Associate Compliance Auditor</div>
+              <div class="exp-org">Yardi Software India Pvt. Ltd. &bull; Pune, India</div>
+            </div>
+            <span class="exp-date">Sep 2023 &ndash; Apr 2025</span>
+          </div>
+          <ul>
+            <li>Conducted rigorous data validation, audit trail verification, and structural reconciliation of complex tenant income datasets to uphold 100% federal U.S. HUD compliance standards.</li>
+            <li>Engineered advanced Excel reconciliation models (Pivot Tables, nested lookups, XLOOKUP/VLOOKUP, and validation rules) to catch reporting errors prior to regulatory submission.</li>
+            <li>Partnered with software engineering and data operations teams to perform root cause analysis (RCA) on recurring anomalies, close data gaps, and improve reporting velocity.</li>
+            <li>Audited multi-property affordable housing portfolios and supported team-level quality checks to ensure accurate documentation compliance.</li>
+          </ul>
+        </article>
+
+        <article class="exp-card">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">Process Associate &mdash; Consumer Lending (USAA Bank Project)</div>
+              <div class="exp-org">Tata Consultancy Services (TCS) &bull; Pune, India</div>
+            </div>
+            <span class="exp-date">Jan 2020 &ndash; Jul 2023</span>
+          </div>
+          <ul>
+            <li>Audited and verified high-volume auto loan applications—evaluating credit metrics, member records, vehicle valuations, and Loan-to-Value (LTV) ratios against underwriting limits.</li>
+            <li>Executed proactive Quality Assurance (QA) cross-checks between applicant files and dealership records to isolate data discrepancies and trigger fraud reviews when required.</li>
+            <li>Maintained consistently high accuracy across thousands of loan records under strict daily SLA production deadlines while collaborating with lending teams to streamline verification workflows.</li>
+            <li>Recognized with the <strong>Service &amp; Commitment Award (January 6, 2023)</strong> for sustained process accuracy, SLA adherence, and operational excellence.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Education, Certifications & Awards -->
+    <section id="credentials">
+      <h2 class="section-title">Education, Certifications &amp; Recognition</h2>
+      <div class="two-col">
+        <div class="info-card">
+          <h3>Education &amp; Honors</h3>
+          <div class="edu-item">
+            <div class="edu-degree">Master of Science (M.Sc.) in Physics</div>
+            <div class="edu-school">Savitribai Phule Pune University (Dada Patil Mahavidyalaya, Karjat)</div>
+            <div class="edu-school">2019 &ndash; 2021</div>
+          </div>
+          <div class="edu-item">
+            <div class="edu-degree">Bachelor of Science (B.Sc.) in Physics &mdash; First Class</div>
+            <div class="edu-school">Savitribai Phule Pune University &bull; 2015 &ndash; 2018</div>
+            <div class="edu-school">Subsidiary subjects: Mathematics &amp; Chemistry</div>
+          </div>
+          <div class="edu-item">
+            <div class="edu-degree">Languages</div>
+            <div class="edu-school">English, Hindi, Marathi</div>
+          </div>
+          <div class="award-box">
+            <strong>Service &amp; Commitment Award &mdash; Tata Consultancy Services (Jan 6, 2023)</strong><br />
+            Awarded for exemplary process accuracy, quality control, and consistent delivery under high-volume Consumer Lending production targets.
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h3>Verified Certifications</h3>
+          <ul class="cert-list">
+            <li>
+              Executive Post Graduate Certification in Data Science &amp; AI
+              <span class="cert-sub">iHUB DivyaSampark @ IIT Roorkee &amp; Intellipaat &bull; Credential ID: IPTIH2411264</span>
+            </li>
+            <li>
+              Data Science Certification
+              <span class="cert-sub">Intellipaat Software Solutions &bull; Credential ID: 31679-912380-248015</span>
+            </li>
+            <li>
+              Power BI Data Methods
+              <span class="cert-sub">LinkedIn Learning / Project Management Institute &bull; PMI #4101</span>
+            </li>
+            <li>
+              Core Data Analytics Specializations
+              <span class="cert-sub">Intellipaat &bull; Advance Microsoft Excel, Microsoft SQL, Power BI, Python for Data Science, Apache Spark (iHUB EPGC)</span>
+            </li>
+            <li>
+              Banking &amp; Financial Domain Certifications
+              <span class="cert-sub">Tata Consultancy Services &bull; US Banking, Retail Banking Functions &amp; Delivery Channels, Anti-Money Laundering (AML), Cards Fraud, General Insurance Foundation</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Ajit Jadhav &bull; Data Analyst Portfolio &bull; Pune, Maharashtra, India
+  </footer>
+
+  <script>
+    (function () {
+      // Read-only Skill Filter
+      var skillButtons = document.querySelectorAll("[data-skill-filter]");
+      var skillCards = document.querySelectorAll("[data-skill-cat]");
+
+      skillButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          skillButtons.forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          var target = btn.getAttribute("data-skill-filter");
+
+          skillCards.forEach(function (card) {
+            if (target === "all" || card.getAttribute("data-skill-cat") === target) {
+              card.classList.remove("hidden");
+            } else {
+              card.classList.add("hidden");
+            }
+          });
+        });
+      });
+
+      // Read-only Project Filter
+      var projButtons = document.querySelectorAll("[data-proj-filter]");
+      var projCards = document.querySelectorAll("[data-proj-cat]");
+
+      projButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          projButtons.forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          var target = btn.getAttribute("data-proj-filter");
+
+          projCards.forEach(function (card) {
+            var cats = (card.getAttribute("data-proj-cat") || "").split(" ");
+            if (target === "all" || cats.indexOf(target) !== -1) {
+              card.classList.remove("hidden");
+            } else {
+              card.classList.add("hidden");
+            }
+          });
+        });
+      });
+
+      // Client-side copy / inspect deterrents
+      document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        var key = e.key ? e.key.toLowerCase() : "";
+        var ctrlOrMeta = e.ctrlKey || e.metaKey;
+
+        if (
+          e.key === "F12" ||
+          (ctrlOrMeta && (key === "u" || key === "s" || key === "c" || key === "x")) ||
+          (ctrlOrMeta && e.shiftKey && (key === "i" || key === "j" || key === "c"))
+        ) {
+          e.preventDefault();
+          return false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
