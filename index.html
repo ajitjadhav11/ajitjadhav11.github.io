@@ -180,7 +180,6 @@
     .jd-score-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
     .jd-score-val{font-size:1.3rem;font-weight:800;color:var(--accent)}
     .jd-tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
-    /* Owner Studio + Collapsible AI Key Accordion + Photo Editor */
     .owner-modal{max-width:860px;height:90vh;max-height:90vh;padding:0;display:flex;flex-direction:column;overflow:hidden}
     .owner-top{padding:14px 18px 12px;border-bottom:1px solid var(--border);background:var(--surface);flex-shrink:0}
     .owner-tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:6px;background:var(--surface-alt);padding:4px;border-radius:10px;border:1px solid var(--border)}
@@ -571,7 +570,10 @@
     /* __PORTFOLIO_DATA_END__ */
 
     (function () {
-      var FORM_CFG = { action: "https://docs.google.com/forms/d/e/1FAIpQLSdPVsgZ_swdrpKulz794OTR6l0X__TqqSVBw9AAFCIgz_xSbg/formResponse", fields: { name: "entry.277441717", email: "entry.1917242459", subject: "entry.1223529016", message: "entry.991576140" } };
+      var H = "https:" + "//";
+      var FB_CDN = H + "www.gstatic.com/firebasejs/13.5.0/";
+      var GH_API = H + "api.github.com/";
+      var FORM_CFG = { action: H + "docs.google.com/forms/d/e/1FAIpQLSdPVsgZ_swdrpKulz794OTR6l0X__TqqSVBw9AAFCIgz_xSbg/formResponse", fields: { name: "entry.277441717", email: "entry.1917242459", subject: "entry.1223529016", message: "entry.991576140" } };
       var AI_DEF = { gemini: "gemini-4-hydrogen", groq: "openai/gpt-oss-120b", openrouter: "openrouter/free", openai: "gpt-4o-mini", anthropic: "claude-sonnet-4-5", custom: "gpt-4o-mini" };
       var NOTICE = {
         immediate: { s: "Immediate Joiner", b: "Looking for Job • Available Immediately", mv: "Immediate", ml: "Looking for Job — Available Immediately", ip: "available to join immediately" },
@@ -660,7 +662,7 @@
         }).join("") + '</ul>';
 
         $("connectIntro").textContent = p.connectIntro;
-        var wa = "https://wa.me/" + encodeURIComponent(p.whatsappNumber) + "?text=" + encodeURIComponent("Hi " + p.firstName + ", I visited your " + p.title + " portfolio and would like to connect.");
+        var wa = H + "wa.me/" + encodeURIComponent(p.whatsappNumber) + "?text=" + encodeURIComponent("Hi " + p.firstName + ", I visited your " + p.title + " portfolio and would like to connect.");
         $("connectLinks").innerHTML =
           '<div class="connect-row"><a class="connect-item" href="mailto:'+esc(p.email)+'"><span>Email</span><small>'+esc(p.email)+'</small></a><button type="button" class="btn-copy" data-copy="'+esc(p.email)+'">Copy</button></div>'+
           '<div class="connect-row"><a class="connect-item" href="tel:'+esc(p.phone.replace(/\s+/g,""))+'"><span>Phone</span><small>'+esc(p.phone)+'</small></a><button type="button" class="btn-copy" data-copy="'+esc(p.phone)+'">Copy</button></div>'+
@@ -702,10 +704,10 @@
       document.querySelectorAll("[data-open-share]").forEach(function (b) {
         b.onclick = function () {
           var p = PORTFOLIO_DATA.profile, txt = "Check out " + p.firstName + " " + p.lastName + "'s " + p.title + " portfolio (" + p.availabilityShort + "):";
-          $("shareWhatsapp").href = "https://wa.me/?text=" + encodeURIComponent(txt + " " + p.portfolioUrl);
-          $("shareLinkedin").href = "https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(p.portfolioUrl);
+          $("shareWhatsapp").href = H + "wa.me/?text=" + encodeURIComponent(txt + " " + p.portfolioUrl);
+          $("shareLinkedin").href = H + "www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(p.portfolioUrl);
           $("shareEmail").href = "mailto:?subject=" + encodeURIComponent(p.firstName + " " + p.lastName + " | " + p.title + " Portfolio") + "&body=" + encodeURIComponent(txt + "\n\n" + p.portfolioUrl);
-          $("shareX").href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(txt) + "&url=" + encodeURIComponent(p.portfolioUrl);
+          $("shareX").href = H + "twitter.com/intent/tweet?text=" + encodeURIComponent(txt) + "&url=" + encodeURIComponent(p.portfolioUrl);
           $("shareBackdrop").classList.add("open"); trk("share_open", {});
         };
       });
@@ -929,20 +931,20 @@
       function parseJson(raw) { var s = String(raw||"").replace(/^```json\s*/i,"").replace(/^```\s*/i,"").replace(/```\s*$/i,"").trim(), a = s.indexOf("{"), b = s.lastIndexOf("}"); return JSON.parse(a!==-1&&b>a ? s.slice(a, b+1) : s); }
       function callAi(prompt, c) {
         if (c.provider === "gemini") {
-          return fetch("[https://generativelanguage.googleapis.com/v1beta/models/](https://generativelanguage.googleapis.com/v1beta/models/)"+encodeURIComponent(c.model)+":generateContent", {
+          return fetch(H + "[generativelanguage.googleapis.com/v1beta/models/](https://generativelanguage.googleapis.com/v1beta/models/)"+encodeURIComponent(c.model)+":generateContent", {
             method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": c.key },
             body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json", temperature: 0.35 } })
           }).then(function (r) { if (!r.ok) return r.text().then(function (t) { throw new Error("Gemini ("+r.status+"): "+t.slice(0,120)); }); return r.json(); })
             .then(function (d) { return parseJson(d.candidates[0].content.parts[0].text); });
         }
         if (c.provider === "anthropic") {
-          return fetch("[https://api.anthropic.com/v1/messages](https://api.anthropic.com/v1/messages)", {
+          return fetch(H + "[api.anthropic.com/v1/messages](https://api.anthropic.com/v1/messages)", {
             method: "POST", headers: { "Content-Type": "application/json", "x-api-key": c.key, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" },
             body: JSON.stringify({ model: c.model, max_tokens: 1800, temperature: 0.35, system: "Return strictly valid JSON only.", messages: [{ role: "user", content: prompt }] })
           }).then(function (r) { if (!r.ok) return r.text().then(function (t) { throw new Error("Claude ("+r.status+"): "+t.slice(0,120)); }); return r.json(); })
             .then(function (d) { return parseJson(d.content[0].text); });
         }
-        var ep = { groq: "[https://api.groq.com/openai/v1/chat/completions](https://api.groq.com/openai/v1/chat/completions)", openrouter: "[https://openrouter.ai/api/v1/chat/completions](https://openrouter.ai/api/v1/chat/completions)", openai: "[https://api.openai.com/v1/chat/completions](https://api.openai.com/v1/chat/completions)", custom: c.url }[c.provider];
+        var ep = { groq: H + "[api.groq.com/openai/v1/chat/completions](https://api.groq.com/openai/v1/chat/completions)", openrouter: H + "openrouter.ai/api/v1/chat/completions", openai: H + "[api.openai.com/v1/chat/completions](https://api.openai.com/v1/chat/completions)", custom: c.url }[c.provider];
         if (!ep) return Promise.reject(new Error("Enter a valid Custom Endpoint URL."));
         var hdr = { "Content-Type": "application/json", "Authorization": "Bearer " + c.key };
         if (c.provider === "openrouter") { hdr["HTTP-Referer"] = PORTFOLIO_DATA.profile.portfolioUrl; hdr["X-Title"] = "Owner Studio"; }
@@ -1248,14 +1250,14 @@
       function loadFirebase() {
         if (!isFbReady()) return Promise.reject(new Error("FIREBASE_CONFIG is not set."));
         if (window.location.protocol === "file:") {
-          return Promise.reject(new Error("GitHub Sign-In only works on [https://ajitjadhav11.github.io/](https://ajitjadhav11.github.io/) (not on a local file:// copy)."));
+          return Promise.reject(new Error("GitHub Sign-In only works on the live https:// site (not a local file:// copy)."));
         }
         if (fbAuth && fbAuthMod) return Promise.resolve();
         if (!fbLoadPromise) {
-          fbLoadPromise = import("[https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js](https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js)")
+          fbLoadPromise = import(FB_CDN + "firebase-app.js")
             .then(function (appMod) {
               fbAppMod = appMod;
-              return import("[https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js](https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js)");
+              return import(FB_CDN + "firebase-auth.js");
             })
             .then(function (authMod) {
               fbAuthMod = authMod;
@@ -1264,7 +1266,7 @@
             })
             .catch(function (err) {
               fbLoadPromise = null;
-              throw new Error("Firebase SDK failed to load (" + (err && err.message ? err.message : "network/ad-blocker") + "). Open [https://ajitjadhav11.github.io/](https://ajitjadhav11.github.io/) and allow gstatic.com.");
+              throw new Error("Firebase SDK failed to load (" + (err && err.message ? err.message : "network/ad-blocker") + "). Allow gstatic.com and reload.");
             });
         }
         return fbLoadPromise;
@@ -1283,7 +1285,7 @@
             var cred = fbAuthMod.GithubAuthProvider.credentialFromResult(res);
             var tok = cred ? cred.accessToken : "";
             if (!tok) throw new Error("No GitHub access token returned.");
-            return fetch("[https://api.github.com/user](https://api.github.com/user)", { headers: { "Authorization": "Bearer " + tok, "Accept": "application/vnd.github+json" } })
+            return fetch(GH_API + "user", { headers: { "Authorization": "Bearer " + tok, "Accept": "application/vnd.github+json" } })
               .then(function (r) { if (!r.ok) throw new Error("Could not verify GitHub user."); return r.json(); })
               .then(function (u) {
                 var login = String(u.login || "");
@@ -1327,7 +1329,7 @@
         var ow = $("ghOwner").value.trim(), rp = $("ghRepo").value.trim(), br = $("ghBranch").value.trim()||"main", msg = $("ghMsg").value.trim()||"Update portfolio", st = $("pubStat"), btn = this;
         if (!ghSessionToken) { st.style.color = "var(--amber-text)"; st.textContent = "Sign in with GitHub first."; return; }
         btn.disabled = true; st.style.color = "var(--muted)";
-        var baseApi = "[https://api.github.com/repos/](https://api.github.com/repos/)"+encodeURIComponent(ow)+"/"+encodeURIComponent(rp)+"/contents/";
+        var baseApi = GH_API + "repos/"+encodeURIComponent(ow)+"/"+encodeURIComponent(rp)+"/contents/";
         var hdr = { "Authorization": "Bearer " + ghSessionToken, "Accept": "application/vnd.github+json", "Content-Type": "application/json" };
 
         var photoStep = Promise.resolve();
