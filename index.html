@@ -1,28 +1,67 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ajit Jadhav | Data Analyst Portfolio &amp; Resume</title>
   <meta name="description" content="Data Analyst portfolio of Ajit Jadhav — 5+ years in data auditing, QA, and reconciliation (TCS, Yardi) with expertise in SQL Server, Power BI, Python, and Advanced Excel." />
   <style>
-    :root {
+    /* Default: Dark Mode (Always loads first) */
+    :root,
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --header-bg: rgba(11, 17, 32, 0.92);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #233046;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-text: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.14);
+      --primary-soft-text: #93c5fd;
+      --accent: #2dd4bf;
+      --accent-soft: rgba(45, 212, 191, 0.12);
+      --accent-border: rgba(45, 212, 191, 0.28);
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --amber-text: #fbbf24;
+      --amber-border: rgba(245, 158, 11, 0.34);
+      --award-bg: rgba(59, 130, 246, 0.12);
+      --award-border: rgba(96, 165, 250, 0.32);
+      --hero-bg: linear-gradient(135deg, #0f172a 0%, #172554 55%, #1e3a8a 100%);
+      --input-bg: #0f172a;
+      --input-focus-bg: #111827;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+      --radius: 14px;
+    }
+
+    /* Optional Light Mode */
+    [data-theme="light"] {
       --bg: #f8fafc;
       --surface: #ffffff;
       --surface-alt: #f1f5f9;
+      --header-bg: rgba(255, 255, 255, 0.94);
       --text: #0f172a;
       --muted: #475569;
       --border: #e2e8f0;
       --primary: #1d4ed8;
-      --primary-dark: #1e40af;
+      --primary-hover: #1e40af;
+      --primary-text: #1d4ed8;
       --primary-soft: #eff6ff;
+      --primary-soft-text: #1e40af;
       --accent: #0f766e;
       --accent-soft: #f0fdfa;
+      --accent-border: #ccfbf1;
       --amber-bg: #fffbeb;
       --amber-text: #b45309;
       --amber-border: #fde68a;
+      --award-bg: #eff6ff;
+      --award-border: #bfdbfe;
+      --hero-bg: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+      --input-bg: #f8fafc;
+      --input-focus-bg: #ffffff;
       --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
-      --radius: 14px;
     }
 
     * {
@@ -40,6 +79,7 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.65;
+      transition: background-color 0.25s ease, color 0.25s ease;
       -webkit-user-select: none;
       -moz-user-select: none;
       -ms-user-select: none;
@@ -47,14 +87,22 @@
       -webkit-touch-callout: none;
     }
 
+    input,
+    textarea {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+    }
+
     a {
-      color: var(--primary);
+      color: var(--primary-text);
       text-decoration: none;
       transition: color 0.2s ease;
     }
 
     a:hover {
-      color: var(--primary-dark);
+      color: var(--primary);
     }
 
     /* Sticky Header */
@@ -62,9 +110,10 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.94);
+      background: var(--header-bg);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
     .nav-wrap {
@@ -85,13 +134,13 @@
     }
 
     .brand span {
-      color: var(--primary);
+      color: var(--primary-text);
     }
 
     nav {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
       flex-wrap: wrap;
     }
 
@@ -102,23 +151,49 @@
     }
 
     nav a:hover {
-      color: var(--primary);
+      color: var(--primary-text);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-theme {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-theme:hover {
+      border-color: var(--primary-text);
+      color: var(--primary-text);
     }
 
     .btn-print {
       background: var(--primary);
       color: #ffffff;
       border: none;
-      padding: 8px 16px;
+      padding: 8px 15px;
       border-radius: 8px;
-      font-size: 0.87rem;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.2s ease;
+      transition: background-color 0.2s ease;
     }
 
     .btn-print:hover {
-      background: var(--primary-dark);
+      background: var(--primary-hover);
     }
 
     /* Main Container */
@@ -130,6 +205,7 @@
 
     section {
       margin-bottom: 46px;
+      scroll-margin-top: 80px;
     }
 
     .section-title {
@@ -140,6 +216,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      color: var(--text);
     }
 
     .section-title::before {
@@ -151,20 +228,79 @@
       display: inline-block;
     }
 
-    /* Hero */
+    /* Hero with Profile Photo */
     .hero {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+      background: var(--hero-bg);
       color: #ffffff;
+      border: 1px solid rgba(147, 197, 253, 0.16);
       border-radius: 18px;
-      padding: 40px 36px;
+      padding: 38px 36px;
       box-shadow: var(--shadow);
       margin-bottom: 28px;
     }
 
+    .hero-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .hero-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .hero-photo-wrap {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar-frame {
+      width: 164px;
+      height: 164px;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, rgba(96, 165, 250, 0.95), rgba(45, 212, 191, 0.55));
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      background: #1e293b;
+      pointer-events: none;
+    }
+
+    .avatar-fallback {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #0f172a;
+      color: #e0f2fe;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.8rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
     .hero-badge {
       display: inline-block;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       color: #e0f2fe;
       font-size: 0.82rem;
       font-weight: 600;
@@ -174,11 +310,12 @@
     }
 
     .hero h1 {
-      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-size: clamp(2rem, 4vw, 2.75rem);
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.15;
       margin-bottom: 8px;
+      color: #ffffff;
     }
 
     .hero-role {
@@ -189,9 +326,9 @@
     }
 
     .hero-summary {
-      max-width: 850px;
+      max-width: 760px;
       color: #e2e8f0;
-      font-size: 0.97rem;
+      font-size: 0.96rem;
       margin-bottom: 24px;
     }
 
@@ -205,7 +342,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(255, 255, 255, 0.13);
+      background: rgba(255, 255, 255, 0.12);
       border: 1px solid rgba(255, 255, 255, 0.22);
       color: #ffffff;
       padding: 8px 14px;
@@ -215,8 +352,20 @@
     }
 
     .contact-pill:hover {
-      background: rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.22);
       color: #ffffff;
+    }
+
+    .contact-pill.cta-primary {
+      background: #ffffff;
+      color: #1e3a8a;
+      border-color: #ffffff;
+      font-weight: 700;
+    }
+
+    .contact-pill.cta-primary:hover {
+      background: #e0f2fe;
+      color: #0f172a;
     }
 
     /* KPI Metrics Strip */
@@ -233,12 +382,13 @@
       border-radius: var(--radius);
       padding: 18px 20px;
       box-shadow: var(--shadow);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
     .metric-value {
       font-size: 1.42rem;
       font-weight: 800;
-      color: var(--primary);
+      color: var(--primary-text);
       line-height: 1.2;
     }
 
@@ -289,6 +439,7 @@
       border-radius: var(--radius);
       padding: 20px;
       box-shadow: var(--shadow);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
     .skill-card.hidden,
@@ -311,7 +462,7 @@
 
     .tag {
       background: var(--primary-soft);
-      color: var(--primary-dark);
+      color: var(--primary-soft-text);
       font-size: 0.81rem;
       font-weight: 600;
       padding: 5px 10px;
@@ -335,6 +486,7 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
     .project-top {
@@ -373,7 +525,7 @@
     .stack-pill {
       background: var(--accent-soft);
       color: var(--accent);
-      border: 1px solid #ccfbf1;
+      border: 1px solid var(--accent-border);
       font-size: 0.77rem;
       font-weight: 700;
       padding: 3px 9px;
@@ -414,6 +566,7 @@
       border-radius: var(--radius);
       padding: 22px 24px;
       box-shadow: var(--shadow);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
     .exp-header {
@@ -434,7 +587,7 @@
     .exp-org {
       font-size: 0.93rem;
       font-weight: 600;
-      color: var(--primary);
+      color: var(--primary-text);
     }
 
     .exp-date {
@@ -446,7 +599,7 @@
       border-radius: 999px;
     }
 
-    /* Education, Certifications & Awards */
+    /* Two-column Cards */
     .two-col {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -459,6 +612,7 @@
       border-radius: var(--radius);
       padding: 22px 24px;
       box-shadow: var(--shadow);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
     .info-card h3 {
@@ -514,12 +668,130 @@
 
     .award-box {
       margin-top: 16px;
-      background: var(--primary-soft);
-      border: 1px solid #bfdbfe;
+      background: var(--award-bg);
+      border: 1px solid var(--award-border);
       border-radius: 10px;
       padding: 14px 16px;
       font-size: 0.9rem;
       color: var(--text);
+    }
+
+    /* Connect With Me Section */
+    .connect-intro {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 18px;
+    }
+
+    .connect-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .connect-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.91rem;
+      font-weight: 600;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .connect-item:hover {
+      border-color: var(--primary-text);
+      background: var(--primary-soft);
+      color: var(--primary-soft-text);
+    }
+
+    .connect-item small {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.83rem;
+    }
+
+    .connect-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: var(--input-bg);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: var(--muted);
+      opacity: 0.85;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--primary-text);
+      background: var(--input-focus-bg);
+    }
+
+    .field textarea {
+      min-height: 104px;
+      resize: vertical;
+    }
+
+    .btn-send {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 9px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-send:hover {
+      background: var(--primary-hover);
+    }
+
+    .form-status {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 600;
+      min-height: 1.2em;
     }
 
     footer {
@@ -529,13 +801,36 @@
       color: var(--muted);
       font-size: 0.85rem;
       background: var(--surface);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
-    /* Print / Save PDF */
+    /* Ink-Friendly Print / Save PDF (always light paper) */
     @media print {
+      :root,
+      [data-theme="dark"],
+      [data-theme="light"] {
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --surface-alt: #f1f5f9;
+        --text: #0f172a;
+        --muted: #334155;
+        --border: #cbd5e1;
+        --primary: #1d4ed8;
+        --primary-text: #1d4ed8;
+        --primary-soft: #eff6ff;
+        --primary-soft-text: #1e40af;
+        --accent: #0f766e;
+        --accent-soft: #f0fdfa;
+        --accent-border: #99f6e4;
+        --award-bg: #eff6ff;
+        --award-border: #bfdbfe;
+      }
+
       header,
       .filter-bar,
-      .btn-print {
+      .btn-print,
+      .btn-theme,
+      #connect {
         display: none !important;
       }
 
@@ -551,13 +846,12 @@
         padding: 24px;
       }
 
-      .skill-card.hidden,
-      .project-card.hidden {
-        display: flex !important;
-      }
-
       .skill-card.hidden {
         display: block !important;
+      }
+
+      .project-card.hidden {
+        display: flex !important;
       }
 
       .metric-card,
@@ -570,9 +864,34 @@
       }
     }
 
+    @media (max-width: 768px) {
+      .hero-inner {
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+
+      .hero-summary {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .contact-bar {
+        justify-content: center;
+      }
+
+      .avatar-frame {
+        width: 136px;
+        height: 136px;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (max-width: 640px) {
       .hero {
-        padding: 28px 22px;
+        padding: 28px 20px;
       }
 
       nav {
@@ -581,7 +900,7 @@
     }
   </style>
 </head>
-<body oncontextmenu="return false;" oncopy="return false;" oncut="return false;" ondragstart="return false;">
+<body oncopy="return false;" oncut="return false;" ondragstart="return false;">
 
   <header>
     <div class="nav-wrap">
@@ -591,7 +910,20 @@
         <a href="#projects">Projects</a>
         <a href="#experience">Experience</a>
         <a href="#credentials">Credentials</a>
-        <button type="button" class="btn-print" onclick="window.print()">Print / Save PDF</button>
+        <a href="#connect">Connect</a>
+        <div class="nav-actions">
+          <button
+            type="button"
+            id="themeToggle"
+            class="btn-theme"
+            aria-label="Switch to Light Mode"
+            aria-pressed="false"
+          >
+            <span id="themeIcon" aria-hidden="true">&#9728;</span>
+            <span id="themeLabel">Light</span>
+          </button>
+          <button type="button" class="btn-print" onclick="window.print()">Print / Save PDF</button>
+        </div>
       </nav>
     </div>
   </header>
@@ -599,18 +931,33 @@
   <main>
     <!-- Hero -->
     <section class="hero" aria-label="Profile Summary">
-      <div class="hero-badge">Data Analyst &bull; Immediate / Full-Time Opportunities &bull; Pune / Remote</div>
-      <h1>Ajit Jadhav</h1>
-      <div class="hero-role">Data Analyst &mdash; SQL Server &bull; Power BI (DAX / RLS) &bull; Python &bull; Advanced Excel</div>
-      <p class="hero-summary">
-        Analytical and results-driven Data Analyst with an M.Sc. in Physics and 5+ years of corporate experience in financial and real estate data auditing, regulatory compliance validation, quality assurance, and reconciliation at TCS and Yardi. Backed by an Executive Post Graduate Certification in Data Science &amp; AI from iHUB DivyaSampark, IIT Roorkee, with hands-on analytics projects across SQL Server, Azure SQL DirectQuery, Power BI, Python, and Excel. Proven track record in catching cross-system discrepancies, automating reconciliation workflows, and translating messy operational datasets into executive KPI dashboards.
-      </p>
-      <div class="contact-bar">
-        <span class="contact-pill">Pune, Maharashtra, India</span>
-        <a class="contact-pill" href="tel:+919764974958">+91 9764974958</a>
-        <a class="contact-pill" href="mailto:11.ajitj@gmail.com">11.ajitj@gmail.com</a>
-        <a class="contact-pill" href="https://www.linkedin.com/in/ajitjadhav11/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a class="contact-pill" href="https://github.com/ajitjadhav11" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <div class="hero-inner">
+        <div class="hero-content">
+          <div class="hero-badge">Data Analyst &bull; Open to Full-Time Roles &bull; Pune / Remote</div>
+          <h1>Ajit Jadhav</h1>
+          <div class="hero-role">Data Analyst &mdash; SQL Server &bull; Power BI (DAX / RLS) &bull; Python &bull; Advanced Excel</div>
+          <p class="hero-summary">
+            Analytical and results-driven Data Analyst with an M.Sc. in Physics and 5+ years of corporate experience in financial and real estate data auditing, regulatory compliance validation, quality assurance, and reconciliation at TCS and Yardi. Backed by an Executive Post Graduate Certification in Data Science &amp; AI from iHUB DivyaSampark, IIT Roorkee, with hands-on analytics projects across SQL Server, Azure SQL DirectQuery, Power BI, Python, and Excel. Proven track record in catching cross-system discrepancies, automating reconciliation workflows, and translating messy operational datasets into executive KPI dashboards.
+          </p>
+          <div class="contact-bar">
+            <a class="contact-pill cta-primary" href="#connect">Connect With Me</a>
+            <span class="contact-pill">Pune, Maharashtra, India</span>
+            <a class="contact-pill" href="https://www.linkedin.com/in/ajitjadhav11/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="contact-pill" href="https://github.com/ajitjadhav11" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+
+        <div class="hero-photo-wrap">
+          <div class="avatar-frame">
+            <img
+              class="avatar-img"
+              src="profile.jpg"
+              alt="Ajit Jadhav - Data Analyst"
+              onerror="this.style.display='none'; document.getElementById('avatarFallback').style.display='flex';"
+            />
+            <div id="avatarFallback" class="avatar-fallback" aria-hidden="true">AJ</div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1015,6 +1362,67 @@
         </div>
       </div>
     </section>
+
+    <!-- Connect With Me -->
+    <section id="connect">
+      <h2 class="section-title">Connect With Me</h2>
+      <div class="two-col">
+        <div class="info-card">
+          <h3>Direct Contact Channels</h3>
+          <p class="connect-intro">
+            Available for full-time Data Analyst, BI Analyst, and Reporting Analyst roles in Pune, Hybrid, or Remote setups. Reach out directly through any channel below:
+          </p>
+          <div class="connect-links">
+            <a class="connect-item" href="mailto:11.ajitj@gmail.com">
+              <span>Email</span>
+              <small>11.ajitj@gmail.com &rarr;</small>
+            </a>
+            <a class="connect-item" href="tel:+919764974958">
+              <span>Phone</span>
+              <small>+91 9764974958 &rarr;</small>
+            </a>
+            <a class="connect-item" href="https://wa.me/919764974958?text=Hi%20Ajit%2C%20I%20visited%20your%20Data%20Analyst%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer">
+              <span>WhatsApp</span>
+              <small>Chat on WhatsApp &rarr;</small>
+            </a>
+            <a class="connect-item" href="https://www.linkedin.com/in/ajitjadhav11/" target="_blank" rel="noopener noreferrer">
+              <span>LinkedIn</span>
+              <small>linkedin.com/in/ajitjadhav11 &rarr;</small>
+            </a>
+            <a class="connect-item" href="https://github.com/ajitjadhav11" target="_blank" rel="noopener noreferrer">
+              <span>GitHub</span>
+              <small>github.com/ajitjadhav11 &rarr;</small>
+            </a>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h3>Send a Message</h3>
+          <form id="connectForm" class="connect-form" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="senderName">Your Name</label>
+                <input type="text" id="senderName" name="name" placeholder="Recruiter / Hiring Manager" required />
+              </div>
+              <div class="field">
+                <label for="senderEmail">Your Email</label>
+                <input type="email" id="senderEmail" name="email" placeholder="name@company.com" required />
+              </div>
+            </div>
+            <div class="field">
+              <label for="senderSubject">Subject / Opportunity</label>
+              <input type="text" id="senderSubject" name="subject" placeholder="Data Analyst Role — Company Name" required />
+            </div>
+            <div class="field">
+              <label for="senderMessage">Message</label>
+              <textarea id="senderMessage" name="message" placeholder="Share role details, interview availability, or project questions..." required></textarea>
+            </div>
+            <button type="submit" class="btn-send">Send Message</button>
+            <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -1023,6 +1431,32 @@
 
   <script>
     (function () {
+      // Always start in Dark Mode on every page load; allow toggling during session
+      var root = document.documentElement;
+      var themeToggle = document.getElementById("themeToggle");
+      var themeIcon = document.getElementById("themeIcon");
+      var themeLabel = document.getElementById("themeLabel");
+
+      function applyTheme(mode) {
+        root.setAttribute("data-theme", mode);
+        var isLight = mode === "light";
+        if (themeToggle && themeIcon && themeLabel) {
+          themeIcon.innerHTML = isLight ? "&#9790;" : "&#9728;";
+          themeLabel.textContent = isLight ? "Dark" : "Light";
+          themeToggle.setAttribute("aria-label", isLight ? "Switch to Dark Mode" : "Switch to Light Mode");
+          themeToggle.setAttribute("aria-pressed", String(isLight));
+        }
+      }
+
+      applyTheme("dark");
+
+      if (themeToggle) {
+        themeToggle.addEventListener("click", function () {
+          var current = root.getAttribute("data-theme") || "dark";
+          applyTheme(current === "dark" ? "light" : "dark");
+        });
+      }
+
       // Read-only Skill Filter
       var skillButtons = document.querySelectorAll("[data-skill-filter]");
       var skillCards = document.querySelectorAll("[data-skill-cat]");
@@ -1064,19 +1498,63 @@
         });
       });
 
-      // Client-side copy / inspect deterrents
+      // Connect With Me Form (opens pre-filled email to 11.ajitj@gmail.com)
+      var connectForm = document.getElementById("connectForm");
+      var formStatus = document.getElementById("formStatus");
+
+      if (connectForm) {
+        connectForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var name = document.getElementById("senderName").value.trim();
+          var email = document.getElementById("senderEmail").value.trim();
+          var subject = document.getElementById("senderSubject").value.trim();
+          var message = document.getElementById("senderMessage").value.trim();
+
+          if (!name || !email || !subject || !message) {
+            formStatus.style.color = "var(--amber-text)";
+            formStatus.textContent = "Please fill in all fields before sending.";
+            return;
+          }
+
+          var bodyText =
+            "Hi Ajit,\n\n" +
+            message +
+            "\n\n---\nFrom: " + name +
+            "\nReply Email: " + email;
+
+          var mailtoUrl =
+            "mailto:11.ajitj@gmail.com?subject=" +
+            encodeURIComponent(subject) +
+            "&body=" +
+            encodeURIComponent(bodyText);
+
+          formStatus.style.color = "var(--accent)";
+          formStatus.textContent = "Opening your email app to send the message to Ajit...";
+          window.location.href = mailtoUrl;
+        });
+      }
+
+      // Client-side copy / inspect deterrents (keeps form inputs usable)
+      function isEditableTarget(el) {
+        return el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA");
+      }
+
       document.addEventListener("contextmenu", function (e) {
-        e.preventDefault();
+        if (!isEditableTarget(e.target)) {
+          e.preventDefault();
+        }
       });
 
       document.addEventListener("keydown", function (e) {
         var key = e.key ? e.key.toLowerCase() : "";
         var ctrlOrMeta = e.ctrlKey || e.metaKey;
+        var inInput = isEditableTarget(e.target);
 
         if (
           e.key === "F12" ||
-          (ctrlOrMeta && (key === "u" || key === "s" || key === "c" || key === "x")) ||
-          (ctrlOrMeta && e.shiftKey && (key === "i" || key === "j" || key === "c"))
+          (ctrlOrMeta && (key === "u" || key === "s")) ||
+          (ctrlOrMeta && e.shiftKey && (key === "i" || key === "j" || key === "c")) ||
+          (!inInput && ctrlOrMeta && (key === "c" || key === "x"))
         ) {
           e.preventDefault();
           return false;
