@@ -585,7 +585,7 @@
 
       var skFilt = "all", prFilt = "all", allowCopy = false, curDraft = null, pvDoc = null, pvFile = "", pvUrl = "";
       var pendingPhotoB64 = "", pendingPhotoDataUrl = "";
-      var fbAppMod = null, fbAuthMod = null, fbAuth = null, ghSessionToken = "", ghSessionUser = "";
+      var fbAppMod = null, fbAuthMod = null, fbAuth = null, fbLoadPromise = null, ghSessionToken = "", ghSessionUser = "";
       var $ = function (id) { return document.getElementById(id); };
       var esc = function (s) { return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); };
       var trk = function (n, p) { if (typeof window.gtag === "function") window.gtag("event", n, p || {}); };
@@ -1245,23 +1245,37 @@
         }
       }
 
-      function preloadFirebase() {
-        if (!isFbReady() || fbAuth) return Promise.resolve();
-        return Promise.all([
-          import("[https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js](https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js)"),
-          import("[https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js](https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js)")
-        ]).then(function (mods) {
-          fbAppMod = mods[0]; fbAuthMod = mods[1];
-          var app = fbAppMod.getApps().length ? fbAppMod.getApps()[0] : fbAppMod.initializeApp(FIREBASE_CONFIG);
-          fbAuth = fbAuthMod.getAuth(app);
-        }).catch(function () {});
+      function loadFirebase() {
+        if (!isFbReady()) return Promise.reject(new Error("FIREBASE_CONFIG is not set."));
+        if (window.location.protocol === "file:") {
+          return Promise.reject(new Error("GitHub Sign-In only works on [https://ajitjadhav11.github.io/](https://ajitjadhav11.github.io/) (not on a local file:// copy)."));
+        }
+        if (fbAuth && fbAuthMod) return Promise.resolve();
+        if (!fbLoadPromise) {
+          fbLoadPromise = import("[https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js](https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js)")
+            .then(function (appMod) {
+              fbAppMod = appMod;
+              return import("[https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js](https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js)");
+            })
+            .then(function (authMod) {
+              fbAuthMod = authMod;
+              var app = fbAppMod.getApps().length ? fbAppMod.getApps()[0] : fbAppMod.initializeApp(FIREBASE_CONFIG);
+              fbAuth = fbAuthMod.getAuth(app);
+            })
+            .catch(function (err) {
+              fbLoadPromise = null;
+              throw new Error("Firebase SDK failed to load (" + (err && err.message ? err.message : "network/ad-blocker") + "). Open [https://ajitjadhav11.github.io/](https://ajitjadhav11.github.io/) and allow gstatic.com.");
+            });
+        }
+        return fbLoadPromise;
       }
+      function preloadFirebase() { loadFirebase().catch(function () {}); }
 
       $("ghLoginBtn").onclick = function () {
         var st = $("pubStat"), btn = this;
         if (!isFbReady()) { st.style.color = "var(--amber-text)"; st.textContent = "Paste your FIREBASE_CONFIG values into index.html first."; return; }
         btn.disabled = true; st.style.color = "var(--muted)"; st.textContent = "Opening GitHub Sign-In...";
-        var go = function () {
+        var runLogin = function () {
           var provider = new fbAuthMod.GithubAuthProvider();
           provider.addScope("public_repo");
           provider.setCustomParameters({ allow_signup: "false" });
@@ -1284,8 +1298,11 @@
               });
           });
         };
-        (fbAuth ? go() : preloadFirebase().then(go)).catch(function (err) {
-          st.style.color = "var(--amber-text)"; st.textContent = err.message || "GitHub sign-in cancelled.";
+        (fbAuth && fbAuthMod ? runLogin() : loadFirebase().then(runLogin)).catch(function (err) {
+          var msg = (err && err.message) ? err.message : "GitHub sign-in cancelled.";
+          if (err && err.code === "auth/popup-blocked") msg = "Popup was blocked by your browser — allow popups for ajitjadhav11.github.io and try again.";
+          if (err && err.code === "auth/unauthorized-domain") msg = "Add ajitjadhav11.github.io under Firebase Console > Authentication > Settings > Authorized domains.";
+          st.style.color = "var(--amber-text)"; st.textContent = msg;
           updateAuthUI();
         }).finally(function () { btn.disabled = false; });
       };
