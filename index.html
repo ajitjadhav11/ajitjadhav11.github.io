@@ -6,7 +6,7 @@
   <!-- __SEO_META_START__ -->
   <title>Ajit Jadhav | Data Analyst Portfolio &amp; Resume</title>
   <meta name="author" content="Ajit Jadhav" />
-  <meta property="article:published_time" content="2026-12-12T01:43:00+05:30" />
+  <meta property="article:published_time" content="2026-12-12T01:59:00+05:30" />
   <meta name="description" content="Data Analyst (Immediate Joiner) with 5+ years of corporate experience at TCS &amp; Yardi. SQL Server, Power BI (DAX, RLS), Python, and Advanced Excel." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://ajitjadhav11.github.io/" />
@@ -21,7 +21,7 @@
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-WS02FCG5JE"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-WS02FCG5JE');</script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231d4ed8'/%3E%3Cstop offset='100%25' stop-color='%230f766e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fff' font-family='Arial,sans-serif' font-weight='800' font-size='28'%3EAJ%3C/text%3E%3C/svg%3E" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" integrity="sha512-qZvrmS2ekKPF2mSznTQsxqPgnpkI4DNTlrdUmTzrDgektczlKNRRhy5X5AAOnx5S09ydFYWWNSfcEqDTTHgtNA==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js" integrity="sha512-plOdviVmws4Y3JAvbnpfKb2hVxKM1lCwsi3vmElYRj+tiDLffZ4FVUj5a8vyKJ9pIgl8JCAHEJ4D1iUKBecswg==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
   <!-- __JSONLD_START__ -->
   <script type="application/ld+json" id="seoJsonLd">{"@context":"https://schema.org","@type":"Person","name":"Ajit Jadhav","jobTitle":"Data Analyst","url":"https://ajitjadhav11.github.io/","image":"https://ajitjadhav11.github.io/profile.jpg","email":"mailto:11.ajitj@gmail.com","sameAs":["https://www.linkedin.com/in/ajitjadhav11/","https://github.com/ajitjadhav11"]}</script>
   <!-- __JSONLD_END__ -->
@@ -601,7 +601,7 @@
 
     (function () {
       var H = "https:" + "//", FB_CDN = H + "www.gstatic.com/firebasejs/13.5.0/", GH_API = H + "api.github.com/";
-      var DRAFT_KEY = "ajit_owner_draft_v1", ORIG_SNAP = JSON.stringify(PORTFOLIO_DATA);
+      var DRAFT_KEY = "ajit_owner_draft_v2", ORIG_SNAP = JSON.stringify(PORTFOLIO_DATA);
       var FORM_CFG = { action: H + "docs.google.com/forms/d/e/1FAIpQLSdPVsgZ_swdrpKulz794OTR6l0X__TqqSVBw9AAFCIgz_xSbg/formResponse", fields: { name: "entry.277441717", email: "entry.1917242459", subject: "entry.1223529016", message: "entry.991576140" } };
       var AI_DEF = { gemini: "gemini-4-hydrogen", groq: "openai/gpt-oss-120b", openrouter: "openrouter/free", openai: "gpt-4o-mini", anthropic: "claude-sonnet-4-5", custom: "gpt-4o-mini" };
       var NOTICE = {
@@ -619,6 +619,7 @@
       var fbAppMod = null, fbAuthMod = null, fbAuth = null, fbLoadP = null, ghTok = "", ghUsr = "", hasDraft = false;
       var $ = function (id) { return document.getElementById(id); };
       var esc = function (s) { return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); };
+      var safeUrl = function (u) { var s = String(u || "").trim(); return /^https?:\/\//i.test(s) ? s : ""; };
       var trk = function (n, p) { if (typeof window.gtag === "function") window.gtag("event", n, p || {}); };
       var cPdf = function (s) { return String(s || "").replace(/[\u2013\u2014]/g,"-").replace(/\u2022/g,"|").replace(/[\u2018\u2019]/g,"'").replace(/[\u201C\u201D]/g,'"'); };
       var splitCSV = function (v) { return String(v || "").split(",").map(function (x) { return x.trim(); }).filter(Boolean); };
@@ -633,24 +634,33 @@
         try {
           var s = JSON.stringify(PORTFOLIO_DATA);
           hasDraft = (s !== ORIG_SNAP || !!pendingPhotoB64);
-          if (hasDraft) localStorage.setItem(DRAFT_KEY, s); else localStorage.removeItem(DRAFT_KEY);
+          if (hasDraft) localStorage.setItem(DRAFT_KEY, JSON.stringify({ base: ORIG_SNAP, data: PORTFOLIO_DATA }));
+          else localStorage.removeItem(DRAFT_KEY);
           if ($("draftBar")) $("draftBar").style.display = hasDraft ? "flex" : "none";
         } catch (e) {}
       }
       function clearDraft() {
-        try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+        try { localStorage.removeItem(DRAFT_KEY); localStorage.removeItem("ajit_owner_draft_v1"); } catch (e) {}
         hasDraft = false;
         if ($("draftBar")) $("draftBar").style.display = "none";
       }
       function loadDraft() {
         try {
-          var s = localStorage.getItem(DRAFT_KEY);
-          if (s && s !== ORIG_SNAP) { var d = JSON.parse(s); if (d && d.profile && Array.isArray(d.projects)) { PORTFOLIO_DATA = d; hasDraft = true; } }
-        } catch (e) {}
+          localStorage.removeItem("ajit_owner_draft_v1");
+          var raw = localStorage.getItem(DRAFT_KEY);
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          if (parsed && parsed.base === ORIG_SNAP && parsed.data && parsed.data.profile && Array.isArray(parsed.data.projects)) {
+            if (JSON.stringify(parsed.data) !== ORIG_SNAP) { PORTFOLIO_DATA = parsed.data; hasDraft = true; }
+            else localStorage.removeItem(DRAFT_KEY);
+          } else {
+            localStorage.removeItem(DRAFT_KEY);
+          }
+        } catch (e) { try { localStorage.removeItem(DRAFT_KEY); } catch (e2) {} }
       }
 
       function buildSeoMeta() {
-        var p = PORTFOLIO_DATA.profile, fn = p.firstName + " " + p.lastName, url = p.portfolioUrl || (H + "ajitjadhav11.github.io/");
+        var p = PORTFOLIO_DATA.profile, fn = p.firstName + " " + p.lastName, url = safeUrl(p.portfolioUrl) || (H + "ajitjadhav11.github.io/");
         var img = url.replace(/\/$/,"") + "/profile.jpg" + (p.photoVer ? "?v=" + encodeURIComponent(p.photoVer) : "");
         var desc = p.title + " (" + p.availabilityShort + ", " + p.preferredLocations + ") — " + p.summary.slice(0, 155);
         return '\n  <title>' + esc(fn + " | " + p.title + " Portfolio & Resume") + '</title>\n' +
@@ -664,18 +674,18 @@
           '  <meta name="twitter:description" content="' + esc(p.badge) + '" />\n  <meta name="twitter:image" content="' + esc(img) + '" />\n  ';
       }
       function buildJsonLd() {
-        var p = PORTFOLIO_DATA.profile, url = p.portfolioUrl || (H + "ajitjadhav11.github.io/");
+        var p = PORTFOLIO_DATA.profile, url = safeUrl(p.portfolioUrl) || (H + "ajitjadhav11.github.io/");
         return JSON.stringify({
           "@context": H + "schema.org", "@type": "Person", name: p.firstName + " " + p.lastName, jobTitle: p.title,
           url: url, image: url.replace(/\/$/,"") + "/profile.jpg", email: "mailto:" + p.email,
-          sameAs: [p.linkedin, p.github].filter(Boolean),
+          sameAs: [safeUrl(p.linkedin), safeUrl(p.github)].filter(Boolean),
           knowsAbout: PORTFOLIO_DATA.skills.reduce(function (a, s) { return a.concat(s.items.slice(0,5)); }, [])
         }).replace(/<\//g, "<\\/");
       }
       function buildNoscript() {
         var p = PORTFOLIO_DATA.profile, fn = p.firstName + " " + p.lastName;
         var sk = PORTFOLIO_DATA.skills.map(function (s) { return s.title + ": " + s.items.join(", "); }).join(" | ");
-        return '\n    <noscript id="seoNoscript"><div style="max-width:860px;margin:20px auto;padding:20px;border:1px solid #cbd5e1;border-radius:12px;"><h1>' + esc(fn) + ' — ' + esc(p.title) + '</h1><p>' + esc(p.badge) + '</p><p>' + esc(p.summary) + '</p><p><strong>Skills:</strong> ' + esc(sk) + '</p><p><strong>Contact:</strong> ' + esc(p.email) + ' | ' + esc(p.phone) + ' | ' + esc(p.linkedin) + ' | ' + esc(p.github) + '</p></div></noscript>\n    ';
+        return '\n    <noscript id="seoNoscript"><div style="max-width:860px;margin:20px auto;padding:20px;border:1px solid #cbd5e1;border-radius:12px;"><h1>' + esc(fn) + ' — ' + esc(p.title) + '</h1><p>' + esc(p.badge) + '</p><p>' + esc(p.summary) + '</p><p><strong>Skills:</strong> ' + esc(sk) + '</p><p><strong>Contact:</strong> ' + esc(p.email) + ' | ' + esc(p.phone) + ' | ' + esc(safeUrl(p.linkedin)) + ' | ' + esc(safeUrl(p.github)) + '</p></div></noscript>\n    ';
       }
 
       /* 1. Render Portfolio */
@@ -687,10 +697,13 @@
       }
       function render() {
         var p = PORTFOLIO_DATA.profile, fn = p.firstName + " " + p.lastName;
+        var liUrl = safeUrl(p.linkedin), ghUrl = safeUrl(p.github);
         document.title = fn + " | " + p.title + " Portfolio & Resume";
         $("brandName").innerHTML = esc(p.firstName) + " <span>" + esc(p.lastName) + "</span>";
         $("heroBadgeText").textContent = p.badge; $("heroName").textContent = fn; $("heroRole").textContent = p.roleHeadline;
-        $("heroSummary").textContent = p.summary; $("heroLinkedin").href = p.linkedin; $("heroGithub").href = p.github;
+        $("heroSummary").textContent = p.summary;
+        $("heroLinkedin").style.display = liUrl ? "inline-flex" : "none"; if (liUrl) $("heroLinkedin").href = liUrl;
+        $("heroGithub").style.display = ghUrl ? "inline-flex" : "none"; if (ghUrl) $("heroGithub").href = ghUrl;
         $("ownerTrigger").innerHTML = "&copy; " + new Date().getFullYear();
         $("footerText").textContent = fn + " • " + p.title + " Portfolio • " + p.availabilityShort + " (" + p.preferredLocations + ")";
         if ($("seoJsonLd")) $("seoJsonLd").textContent = buildJsonLd();
@@ -720,8 +733,9 @@
         $("projectsContainer").innerHTML = PORTFOLIO_DATA.projects.map(function (pr) {
           var cats = (pr.categories||[]).map(function (c) { return String(c).trim().toLowerCase(); });
           var h = prFilt !== "all" && cats.indexOf(prFilt) === -1 ? " hidden" : "";
-          var lk = (pr.githubUrl ? '<a class="project-link" href="'+esc(pr.githubUrl)+'" target="_blank" rel="noopener noreferrer">View GitHub &rarr;</a>' : '') +
-                   (pr.demoUrl ? '<a class="project-link demo-link" href="'+esc(pr.demoUrl)+'" target="_blank" rel="noopener noreferrer">Live Demo / Preview &#8599;</a>' : '');
+          var gU = safeUrl(pr.githubUrl), dU = safeUrl(pr.demoUrl);
+          var lk = (gU ? '<a class="project-link" href="'+esc(gU)+'" target="_blank" rel="noopener noreferrer">View GitHub &rarr;</a>' : '') +
+                   (dU ? '<a class="project-link demo-link" href="'+esc(dU)+'" target="_blank" rel="noopener noreferrer">Live Demo / Preview &#8599;</a>' : '');
           return '<article class="project-card'+h+'"><div><div class="project-top"><h3>'+esc(pr.title)+'</h3>'+(pr.status?'<span class="status-badge">'+esc(pr.status)+'</span>':'')+'</div><div class="project-stack">'+
             (pr.stack||[]).map(function (st) { return '<span class="stack-pill">'+esc(st)+'</span>'; }).join("")+'</div><ul>'+
             (pr.bullets||[]).map(function (b) { return '<li>'+esc(b)+'</li>'; }).join("")+'</ul></div>'+(lk?'<div class="project-links">'+lk+'</div>':'')+'</article>';
@@ -739,17 +753,18 @@
         $("educationCard").innerHTML = eh;
 
         $("certsCard").innerHTML = '<h3>Verified Certifications</h3><ul class="cert-list">' + PORTFOLIO_DATA.certifications.map(function (c) {
-          return '<li>'+esc(c.title)+'<span class="cert-sub">'+esc(c.detail)+'</span>'+(c.verifyUrl?'<a class="verify-pill" href="'+esc(c.verifyUrl)+'" target="_blank" rel="noopener noreferrer">View Official Certificate &#8599;</a>':'')+'</li>';
+          var vU = safeUrl(c.verifyUrl);
+          return '<li>'+esc(c.title)+'<span class="cert-sub">'+esc(c.detail)+'</span>'+(vU?'<a class="verify-pill" href="'+esc(vU)+'" target="_blank" rel="noopener noreferrer">View Official Certificate &#8599;</a>':'')+'</li>';
         }).join("") + '</ul>';
 
         $("connectIntro").textContent = p.connectIntro;
-        var wa = H + "wa.me/" + encodeURIComponent(p.whatsappNumber) + "?text=" + encodeURIComponent("Hi " + p.firstName + ", I visited your " + p.title + " portfolio and would like to connect.");
+        var wa = H + "wa.me/" + encodeURIComponent(String(p.whatsappNumber || "").replace(/[^0-9]/g, "")) + "?text=" + encodeURIComponent("Hi " + p.firstName + ", I visited your " + p.title + " portfolio and would like to connect.");
         $("connectLinks").innerHTML =
           '<div class="connect-row"><a class="connect-item" href="mailto:'+esc(p.email)+'"><span>Email</span><small>'+esc(p.email)+'</small></a><button type="button" class="btn-copy" data-copy="'+esc(p.email)+'">Copy</button></div>'+
           '<div class="connect-row"><a class="connect-item" href="tel:'+esc(p.phone.replace(/\s+/g,""))+'"><span>Phone</span><small>'+esc(p.phone)+'</small></a><button type="button" class="btn-copy" data-copy="'+esc(p.phone)+'">Copy</button></div>'+
           '<a class="connect-item" href="'+wa+'" target="_blank" rel="noopener noreferrer"><span>WhatsApp</span><small>Chat on WhatsApp &rarr;</small></a>'+
-          '<a class="connect-item" href="'+esc(p.linkedin)+'" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><small>'+esc(p.linkedin.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,""))+' &rarr;</small></a>'+
-          '<a class="connect-item" href="'+esc(p.github)+'" target="_blank" rel="noopener noreferrer"><span>GitHub</span><small>'+esc(p.github.replace(/^https?:\/\/(www\.)?/,""))+' &rarr;</small></a>';
+          (liUrl ? '<a class="connect-item" href="'+esc(liUrl)+'" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><small>'+esc(liUrl.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,""))+' &rarr;</small></a>' : '')+
+          (ghUrl ? '<a class="connect-item" href="'+esc(ghUrl)+'" target="_blank" rel="noopener noreferrer"><span>GitHub</span><small>'+esc(ghUrl.replace(/^https?:\/\/(www\.)?/,""))+' &rarr;</small></a>' : '');
 
         document.querySelectorAll("[data-sf]").forEach(function (b) { b.onclick = function () { skFilt = b.getAttribute("data-sf"); render(); }; });
         document.querySelectorAll("[data-pf]").forEach(function (b) { b.onclick = function () { prFilt = b.getAttribute("data-pf"); render(); }; });
@@ -786,15 +801,15 @@
       }
       if (navigator.share) {
         $("nativeShareBtn").style.display = "flex";
-        $("nativeShareBtn").onclick = function () { var p = PORTFOLIO_DATA.profile; navigator.share({ title: p.firstName + " " + p.lastName + " | " + p.title, url: p.portfolioUrl }).catch(function () {}); };
+        $("nativeShareBtn").onclick = function () { var p = PORTFOLIO_DATA.profile, pUrl = safeUrl(p.portfolioUrl) || (H + "ajitjadhav11.github.io/"); navigator.share({ title: p.firstName + " " + p.lastName + " | " + p.title, url: pUrl }).catch(function () {}); };
       }
       document.querySelectorAll("[data-open-share]").forEach(function (b) {
         b.onclick = function () {
-          var p = PORTFOLIO_DATA.profile, txt = "Check out " + p.firstName + " " + p.lastName + "'s " + p.title + " portfolio (" + p.availabilityShort + "):";
-          $("shareWhatsapp").href = H + "wa.me/?text=" + encodeURIComponent(txt + " " + p.portfolioUrl);
-          $("shareLinkedin").href = H + "www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(p.portfolioUrl);
-          $("shareEmail").href = "mailto:?subject=" + encodeURIComponent(p.firstName + " " + p.lastName + " | " + p.title + " Portfolio") + "&body=" + encodeURIComponent(txt + "\n\n" + p.portfolioUrl);
-          $("shareX").href = H + "twitter.com/intent/tweet?text=" + encodeURIComponent(txt) + "&url=" + encodeURIComponent(p.portfolioUrl);
+          var p = PORTFOLIO_DATA.profile, pUrl = safeUrl(p.portfolioUrl) || (H + "ajitjadhav11.github.io/"), txt = "Check out " + p.firstName + " " + p.lastName + "'s " + p.title + " portfolio (" + p.availabilityShort + "):";
+          $("shareWhatsapp").href = H + "wa.me/?text=" + encodeURIComponent(txt + " " + pUrl);
+          $("shareLinkedin").href = H + "www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(pUrl);
+          $("shareEmail").href = "mailto:?subject=" + encodeURIComponent(p.firstName + " " + p.lastName + " | " + p.title + " Portfolio") + "&body=" + encodeURIComponent(txt + "\n\n" + pUrl);
+          $("shareX").href = H + "twitter.com/intent/tweet?text=" + encodeURIComponent(txt) + "&url=" + encodeURIComponent(pUrl);
           openModal($("shareBackdrop")); trk("share_open", {});
         };
       });
@@ -809,19 +824,22 @@
         function sp(h) { if (!one && y + h > lim) { doc.addPage(); y = 14; } }
         function sec(t) { sp(13); y += 2.5*sc; doc.setFont("helvetica","bold"); doc.setFontSize(9.5*sc); doc.setTextColor(ACC[0],ACC[1],ACC[2]); doc.text(t.toUpperCase(), m, y); y += 1.3*sc; doc.setDrawColor(LIN[0],LIN[1],LIN[2]); doc.setLineWidth(0.3); doc.line(m, y, pw-m, y); y += 3.8*sc; }
         function bul(t, url, lbl) {
+          var sUrl = safeUrl(url);
           doc.setFont("helvetica","normal"); doc.setFontSize(fs);
-          var lines = doc.splitTextToSize(cPdf(t), w - 4.2); sp(lines.length * ls + (url ? 3.5 : 1));
+          var lines = doc.splitTextToSize(cPdf(t), w - 4.2); sp(lines.length * ls + (sUrl ? 3.5 : 1));
           doc.setTextColor(INK[0],INK[1],INK[2]); doc.text("\u2022", m + 0.5, y); doc.text(lines, m + 4.2, y); y += lines.length * ls + 0.65 * sc;
-          if (url && !one) { doc.setFont("helvetica","bold"); doc.setFontSize(7.8*sc); doc.setTextColor(ACC[0],ACC[1],ACC[2]); doc.textWithLink(lbl||url, m+4.2, y, { url: url }); y += 3.5*sc; }
+          if (sUrl && !one) { doc.setFont("helvetica","bold"); doc.setFontSize(7.8*sc); doc.setTextColor(ACC[0],ACC[1],ACC[2]); doc.textWithLink(lbl||sUrl, m+4.2, y, { url: sUrl }); y += 3.5*sc; }
         }
         function rowLR(lTxt, rTxt, lSz, rSz, rIt, url) {
+          var sUrl = safeUrl(url);
           doc.setFont("helvetica", rIt ? "italic" : "normal"); doc.setFontSize(rSz);
           var rw = rTxt ? doc.getTextWidth(rTxt) : 0;
           doc.setFont("helvetica", "bold"); doc.setFontSize(lSz);
           var avail = rTxt ? Math.max(w * 0.52, w - rw - 5) : w;
           var ll = doc.splitTextToSize(lTxt, avail); sp(ll.length * ls + 4);
           doc.setTextColor(INK[0],INK[1],INK[2]);
-          if (url && ll.length === 1) doc.textWithLink(ll[0], m, y, { url: url }); else doc.text(ll, m, y);
+          if (sUrl) { for (var k = 0; k < ll.length; k++) doc.textWithLink(ll[k], m, y + k * ls, { url: sUrl }); }
+          else doc.text(ll, m, y);
           if (rTxt) { doc.setFont("helvetica", rIt ? "italic" : "normal"); doc.setFontSize(rSz); doc.setTextColor(MUT[0],MUT[1],MUT[2]); doc.text(rTxt, pw - m, y, { align: "right" }); }
           y += ll.length * ls + 0.4 * sc;
         }
@@ -830,12 +848,17 @@
         doc.setFont("helvetica","normal"); doc.setFontSize(8.3*sc); doc.setTextColor(MUT[0],MUT[1],MUT[2]);
         var c1 = cPdf(p.location + "  |  " + p.availabilityShort + " (" + p.preferredLocations + ")  |  " + p.phone + "  |  ");
         doc.text(c1, m, y); doc.setTextColor(ACC[0],ACC[1],ACC[2]); doc.textWithLink(p.email, m + doc.getTextWidth(c1), y, { url: "mailto:"+p.email }); y += 3.9*sc;
-        var li = p.linkedin.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,""), gh = p.github.replace(/^https?:\/\/(www\.)?/,""), pf = p.portfolioUrl.replace(/^https?:\/\//,"").replace(/\/$/,"");
-        doc.textWithLink(li, m, y, { url: p.linkedin }); var cx = m + doc.getTextWidth(li);
-        doc.setTextColor(MUT[0],MUT[1],MUT[2]); doc.text("  |  ", cx, y); cx += doc.getTextWidth("  |  ");
-        doc.setTextColor(ACC[0],ACC[1],ACC[2]); doc.textWithLink(gh, cx, y, { url: p.github }); cx += doc.getTextWidth(gh);
-        doc.setTextColor(MUT[0],MUT[1],MUT[2]); doc.text("  |  ", cx, y); cx += doc.getTextWidth("  |  ");
-        doc.setTextColor(ACC[0],ACC[1],ACC[2]); doc.textWithLink(pf, cx, y, { url: p.portfolioUrl }); y += 1.6*sc;
+        var liU = safeUrl(p.linkedin), ghU = safeUrl(p.github), pfU = safeUrl(p.portfolioUrl);
+        var linkItems = [];
+        if (liU) linkItems.push({ txt: liU.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,""), url: liU });
+        if (ghU) linkItems.push({ txt: ghU.replace(/^https?:\/\/(www\.)?/,""), url: ghU });
+        if (pfU) linkItems.push({ txt: pfU.replace(/^https?:\/\//,"").replace(/\/$/,""), url: pfU });
+        var cx = m;
+        linkItems.forEach(function (it, idx) {
+          if (idx > 0) { doc.setTextColor(MUT[0],MUT[1],MUT[2]); doc.text("  |  ", cx, y); cx += doc.getTextWidth("  |  "); }
+          doc.setTextColor(ACC[0],ACC[1],ACC[2]); doc.textWithLink(it.txt, cx, y, { url: it.url }); cx += doc.getTextWidth(it.txt);
+        });
+        y += 1.6*sc;
 
         sec("Professional Summary");
         doc.setFont("helvetica","normal"); doc.setFontSize(fs); doc.setTextColor(INK[0],INK[1],INK[2]);
@@ -858,10 +881,11 @@
         sec("Projects");
         cfg.projects.forEach(function (pr) {
           var ts = cPdf(pr.title) + (pr.status ? " ("+pr.status+")" : ""), st = cPdf(Array.isArray(pr.stack) ? pr.stack.join(", ") : pr.stack);
-          rowLR(ts, st, 8.8*sc, 7.9*sc, true, pr.githubUrl || pr.demoUrl || "");
+          var gU = safeUrl(pr.githubUrl), dU = safeUrl(pr.demoUrl);
+          rowLR(ts, st, 8.8*sc, 7.9*sc, true, gU || dU);
           (pr.bullets||[]).forEach(function (b) { bul(b); });
-          if (pr.githubUrl && !one) { sp(4); doc.setFont("helvetica","bold"); doc.setFontSize(7.7*sc); doc.setTextColor(ACC[0],ACC[1],ACC[2]); doc.textWithLink("GitHub: "+pr.githubUrl.replace(/^https?:\/\//,""), m+4.2, y, { url: pr.githubUrl }); y += 3.5*sc; }
-          if (pr.demoUrl && !one) { sp(4); doc.setFont("helvetica","bold"); doc.setFontSize(7.7*sc); doc.setTextColor(ACC[0],ACC[1],ACC[2]); doc.textWithLink("Live / Preview: "+pr.demoUrl.replace(/^https?:\/\//,""), m+4.2, y, { url: pr.demoUrl }); y += 3.5*sc; }
+          if (gU && !one) { sp(4); doc.setFont("helvetica","bold"); doc.setFontSize(7.7*sc); doc.setTextColor(ACC[0],ACC[1],ACC[2]); doc.textWithLink("GitHub: "+gU.replace(/^https?:\/\//,""), m+4.2, y, { url: gU }); y += 3.5*sc; }
+          if (dU && !one) { sp(4); doc.setFont("helvetica","bold"); doc.setFontSize(7.7*sc); doc.setTextColor(ACC[0],ACC[1],ACC[2]); doc.textWithLink("Live / Preview: "+dU.replace(/^https?:\/\//,""), m+4.2, y, { url: dU }); y += 3.5*sc; }
           y += 0.8*sc;
         });
 
@@ -881,7 +905,7 @@
         });
 
         sec("Certifications");
-        cfg.certifications.forEach(function (c) { bul(c.title + " - " + c.detail, c.verifyUrl||"", c.verifyUrl ? "Official Certificate: "+c.verifyUrl : ""); });
+        cfg.certifications.forEach(function (c) { var vU = safeUrl(c.verifyUrl); bul(c.title + " - " + c.detail, vU, vU ? "Official Certificate: "+vU : ""); });
         if (!one && PORTFOLIO_DATA.award && PORTFOLIO_DATA.award.title) bul("Recognition: " + PORTFOLIO_DATA.award.title);
         if (!one && p.languages) bul("Languages: " + p.languages);
 
@@ -1067,7 +1091,7 @@
         if (c.provider === "gemini") {
           return fetch(H + "[generativelanguage.googleapis.com/v1beta/models/](https://generativelanguage.googleapis.com/v1beta/models/)"+encodeURIComponent(c.model)+":generateContent", {
             method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": c.key },
-            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json", temperature: 0.35 } })
+            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json" } })
           }).then(function (r) { if (!r.ok) return r.text().then(function (t) { throw new Error("Gemini ("+r.status+"): "+t.slice(0,120)); }); return r.json(); })
             .then(function (d) {
               var parts = (d && d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts) || [];
@@ -1088,10 +1112,10 @@
               return parseJson(txt);
             });
         }
-        var ep = { groq: H + "[api.groq.com/openai/v1/chat/completions](https://api.groq.com/openai/v1/chat/completions)", openrouter: H + "openrouter.ai/api/v1/chat/completions", openai: H + "[api.openai.com/v1/chat/completions](https://api.openai.com/v1/chat/completions)", custom: c.url }[c.provider];
-        if (!ep) return Promise.reject(new Error("Enter a valid Custom Endpoint URL."));
+        var ep = { groq: H + "[api.groq.com/openai/v1/chat/completions](https://api.groq.com/openai/v1/chat/completions)", openrouter: H + "openrouter.ai/api/v1/chat/completions", openai: H + "[api.openai.com/v1/chat/completions](https://api.openai.com/v1/chat/completions)", custom: safeUrl(c.url) }[c.provider];
+        if (!ep) return Promise.reject(new Error("Enter a valid https:// Custom Endpoint URL."));
         var hdr = { "Content-Type": "application/json", "Authorization": "Bearer " + c.key };
-        if (c.provider === "openrouter") { hdr["HTTP-Referer"] = PORTFOLIO_DATA.profile.portfolioUrl; hdr["X-Title"] = "Owner Studio"; }
+        if (c.provider === "openrouter") { hdr["HTTP-Referer"] = safeUrl(PORTFOLIO_DATA.profile.portfolioUrl) || (H + "ajitjadhav11.github.io/"); hdr["X-Title"] = "Owner Studio"; }
         var body = { model: c.model, temperature: 0.35, messages: [{ role: "system", content: "Return strictly valid JSON only." }, { role: "user", content: prompt }] };
         if (c.provider === "openai" || c.provider === "groq") body.response_format = { type: "json_object" };
         return fetch(ep, { method: "POST", headers: hdr, body: JSON.stringify(body) })
@@ -1131,7 +1155,7 @@
           return { title: c.title, items: si.map(function (x) { return x.it; }), s: si.reduce(function (a, x) { return a+x.s; }, 0), i: i };
         }).sort(function (a, b) { return (b.s-a.s)||(a.i-b.i); });
         var rPr = PORTFOLIO_DATA.projects.map(function (pr, i) {
-          var sc = scoreTxt(pr.title+" "+pr.stack.join(" ")+" "+pr.bullets.join(" "), set, jdL) + (pr.githubUrl?1.5:0);
+          var sc = scoreTxt(pr.title+" "+pr.stack.join(" ")+" "+pr.bullets.join(" "), set, jdL) + (safeUrl(pr.githubUrl)?1.5:0);
           if (pr.status && /progress/i.test(pr.status) && sc < 4) sc -= 2;
           return { origIdx: i, title: pr.title, stack: pr.stack.join(", "), githubUrl: pr.githubUrl||"", demoUrl: pr.demoUrl||"", status: pr.status||"", bullets: pr.bullets.slice(0,2), score: sc };
         }).sort(function (a, b) { return (b.score-a.score)||(a.origIdx-b.origIdx); });
@@ -1152,7 +1176,7 @@
         var a = d.analysis;
         $("tbScore").innerHTML = '<div class="jd-score-row"><strong>ATS Match ('+esc(d.modeLabel)+')</strong><span class="jd-score-val">'+a.score+'%</span></div><div class="jd-tags">'+(a.matched.length?a.matched.map(function (m) { return '<span class="stack-pill">'+esc(m)+'</span>'; }).join(""):'<span class="tag">Core Profile Match</span>')+'</div>'+(a.other.length?'<div style="font-size:.79rem;color:var(--muted);"><strong>JD tools not in your profile (excluded to keep resume honest):</strong> '+esc(a.other.join(", "))+'</div>':'');
         $("tbOutPr").innerHTML = d.projects.map(function (pr, i) {
-          return '<div class="owner-card" data-tbp="'+i+'"><div class="owner-card-head"><label class="checkbox-row"><input type="checkbox" class="tbp-c"'+(pr.selected?' checked':'')+' /> '+esc(pr.title)+(pr.status?' ('+esc(pr.status)+')':'')+'</label><span class="tb-meta">Score: '+Math.round(pr.score)+(pr.githubUrl?' &bull; GitHub':'')+'</span></div><div class="field"><textarea class="tbp-b" style="min-height:52px;font-size:.83rem;">'+esc(pr.bullets.join("\n"))+'</textarea></div></div>';
+          return '<div class="owner-card" data-tbp="'+i+'"><div class="owner-card-head"><label class="checkbox-row"><input type="checkbox" class="tbp-c"'+(pr.selected?' checked':'')+' /> '+esc(pr.title)+(pr.status?' ('+esc(pr.status)+')':'')+'</label><span class="tb-meta">Score: '+Math.round(pr.score)+(safeUrl(pr.githubUrl)?' &bull; GitHub':'')+'</span></div><div class="field"><textarea class="tbp-b" style="min-height:52px;font-size:.83rem;">'+esc(pr.bullets.join("\n"))+'</textarea></div></div>';
         }).join("");
         $("tbOutEx").innerHTML = d.experience.map(function (ex, i) {
           return '<div class="owner-card" data-tbe="'+i+'"><div style="font-size:.83rem;font-weight:700;">'+esc(ex.role)+' <span style="color:var(--muted);font-weight:500;">| '+esc(ex.org)+' ('+esc(ex.date)+')</span></div><div class="field"><textarea class="tbe-b" style="min-height:64px;font-size:.83rem;">'+esc(ex.bullets.join("\n"))+'</textarea></div></div>';
@@ -1231,7 +1255,7 @@
       function autoSummary() {
         var p = PORTFOLIO_DATA.profile, st = PORTFOLIO_DATA.skills.slice(0,4).map(function (s) { return s.items.slice(0,2).join(", "); }).join("; ");
         var cert = PORTFOLIO_DATA.certifications[0] ? PORTFOLIO_DATA.certifications[0].title + " (" + PORTFOLIO_DATA.certifications[0].detail.split("•")[0].trim() + ")" : "Executive PG Certification in Data Science & AI";
-        var live = PORTFOLIO_DATA.projects.filter(function (x) { return !!(x.githubUrl || x.demoUrl); }).length;
+        var live = PORTFOLIO_DATA.projects.filter(function (x) { return !!(safeUrl(x.githubUrl) || safeUrl(x.demoUrl)); }).length;
         return "Analytical and results-driven " + p.title + " (" + p.availabilityShort + ", " + p.preferredLocations + ") with a " + getTopDeg() + " and " + getExpMetric() + " of corporate experience across " + getOrgNames() + ". Backed by " + cert + ", with " + PORTFOLIO_DATA.projects.length + " hands-on projects" + (live ? " ("+live+" with live links)" : "") + " spanning " + st + ". Proven track record in catching cross-system discrepancies, automating analytical workflows, and turning complex datasets into high-impact business outcomes.";
       }
       function cardBtns(type, idx, len) {
