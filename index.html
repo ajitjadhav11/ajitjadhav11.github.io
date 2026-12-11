@@ -500,15 +500,15 @@
   <footer><span id="ownerTrigger">&copy; 2026</span> <span id="footerText"></span></footer>
 
   <script>
-    /* ===== STEP 4: PASTE YOUR 4 FIREBASE CONFIG VALUES BELOW ===== */
     var FIREBASE_CONFIG = {
-      apiKey: "PASTE_FIREBASE_API_KEY",
-      authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
-      projectId: "PASTE_PROJECT_ID",
-      appId: "PASTE_FIREBASE_APP_ID"
+      apiKey: "AIzaSyDNKrJlX3iapP-rVOagzzVDwKZCjCYI058",
+      authDomain: "ajit-portfolio-auth.firebaseapp.com",
+      projectId: "ajit-portfolio-auth",
+      storageBucket: "ajit-portfolio-auth.firebasestorage.app",
+      messagingSenderId: "500741705555",
+      appId: "1:500741705555:web:681e6ad307890dbd501ba6"
     };
     var ALLOWED_GITHUB_USER = "ajitjadhav11";
-    /* ============================================================= */
 
     /* __PORTFOLIO_DATA_START__ */
     var PORTFOLIO_DATA = {
@@ -594,7 +594,7 @@
       var splitLines = function (v) { return String(v || "").split("\n").map(function (x) { return x.trim(); }).filter(Boolean); };
       var isFbReady = function () { return FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.apiKey.indexOf("PASTE_") === -1; };
 
-      /* 1. Render Portfolio (Dynamic Categories for Data Analyst / Data Scientist) */
+      /* 1. Render Portfolio */
       function getAvatarSrc() {
         if (pendingPhotoDataUrl) return pendingPhotoDataUrl;
         var v = PORTFOLIO_DATA.profile.photoVer;
@@ -623,7 +623,6 @@
           return '<div class="skill-card' + (skFilt!=="all"&&skFilt!==s.id?" hidden":"") + '"><h3>' + esc(s.title) + '</h3><div class="tags">' + s.items.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join("") + '</div></div>';
         }).join("");
 
-        // Auto-generate Project Filter Tabs from project categories
         var catMap = {}, catOrder = [];
         PORTFOLIO_DATA.projects.forEach(function (pr) {
           (pr.categories || []).forEach(function (c) {
@@ -836,7 +835,7 @@
         b.onclick = function () { if (!window.jspdf) { window.print(); return; } var x = buildPublicDoc(); openPdfModal(x.doc, x.file, "Resume Preview — Ready to Download"); trk("resume_pdf_preview", {}); };
       });
 
-      /* 4. Public AI Assistant & JD Analyzer (Analyst + Data Scientist Ready) */
+      /* 4. Public AI Assistant & JD Analyzer */
       function addMsg(t, w) { var d = document.createElement("div"); d.className = "ai-msg " + w; d.textContent = t; $("aiChatLog").appendChild(d); $("aiChatLog").scrollTop = $("aiChatLog").scrollHeight; }
       function answer(q) {
         var t = q.toLowerCase(), p = PORTFOLIO_DATA.profile;
@@ -1233,7 +1232,7 @@
       function updateAuthUI() {
         var info = $("ghAuthInfo"), inBtn = $("ghLoginBtn"), outBtn = $("ghLogoutBtn"), pub = $("pubBtn");
         if (!isFbReady()) {
-          info.innerHTML = 'Firebase Setup Pending<span class="auth-sub">Paste your 4 FIREBASE_CONFIG values into index.html to enable GitHub Sign-In.</span>';
+          info.innerHTML = 'Firebase Setup Pending<span class="auth-sub">Paste your FIREBASE_CONFIG values into index.html to enable GitHub Sign-In.</span>';
           inBtn.style.display = "inline-flex"; inBtn.disabled = true; outBtn.style.display = "none"; pub.disabled = true; return;
         }
         inBtn.disabled = false;
@@ -1249,8 +1248,8 @@
       function preloadFirebase() {
         if (!isFbReady() || fbAuth) return Promise.resolve();
         return Promise.all([
-          import("[https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js](https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js)"),
-          import("[https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js](https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js)")
+          import("[https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js](https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js)"),
+          import("[https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js](https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js)")
         ]).then(function (mods) {
           fbAppMod = mods[0]; fbAuthMod = mods[1];
           var app = fbAppMod.getApps().length ? fbAppMod.getApps()[0] : fbAppMod.initializeApp(FIREBASE_CONFIG);
