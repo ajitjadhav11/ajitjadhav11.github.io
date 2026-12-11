@@ -885,7 +885,6 @@
               <li>Built top-down and bottom-up executive views using DAX KPIs, geo maps, funnels, scatter plots, and treemaps to uncover shipping cost leakages and funding splits.</li>
             </ul>
           </div>
-          <a class="project-link" href="https://github.com/ajitjadhav11" target="_blank" rel="noopener noreferrer" data-track-link="proj_superstore_pbi">View GitHub Profile &rarr;</a>
         </article>
 
         <article class="project-card" data-proj-cat="powerbi sql">
@@ -902,7 +901,6 @@
               <li>Modeled AdventureWorks sales tables into a star schema, deployed to Power BI Service, and configured an On-Premises Data Gateway for live updates.</li>
             </ul>
           </div>
-          <a class="project-link" href="https://github.com/ajitjadhav11" target="_blank" rel="noopener noreferrer" data-track-link="proj_adventureworks_pbi">View GitHub Profile &rarr;</a>
         </article>
 
         <article class="project-card" data-proj-cat="python">
@@ -918,7 +916,6 @@
               <li>Developed a 12-week store-level regression forecasting model to optimize inventory and supply-demand alignment.</li>
             </ul>
           </div>
-          <a class="project-link" href="https://github.com/ajitjadhav11" target="_blank" rel="noopener noreferrer" data-track-link="proj_walmart_py">View GitHub Profile &rarr;</a>
         </article>
 
         <article class="project-card" data-proj-cat="powerbi">
@@ -935,7 +932,6 @@
               <li>Configured role-based Row-Level Security (Rural vs. Urban/Suburban managers) and scheduled 6x daily cloud refreshes in Power BI Service.</li>
             </ul>
           </div>
-          <a class="project-link" href="https://github.com/ajitjadhav11" target="_blank" rel="noopener noreferrer" data-track-link="proj_student_pbi">View GitHub Profile &rarr;</a>
         </article>
 
         <article class="project-card" data-proj-cat="sql powerbi">
@@ -954,7 +950,6 @@
               <li>Cleaning duplicates, nulls, and invalid LTV values in T-SQL and building a Power BI risk dashboard with KPI cards, risk heatmaps, and branch drill-downs.</li>
             </ul>
           </div>
-          <a class="project-link" href="https://github.com/ajitjadhav11" target="_blank" rel="noopener noreferrer" data-track-link="proj_autoloan">Follow on GitHub &rarr;</a>
         </article>
 
         <article class="project-card" data-proj-cat="python">
@@ -973,7 +968,6 @@
               <li>Generating a formatted Excel exceptions report with error counts by rule category and an overall Data Quality Score.</li>
             </ul>
           </div>
-          <a class="project-link" href="https://github.com/ajitjadhav11" target="_blank" rel="noopener noreferrer" data-track-link="proj_reconciliation">Follow on GitHub &rarr;</a>
         </article>
       </div>
     </section>
@@ -1488,7 +1482,7 @@
           doc.text(sumLines, m, y);
           y += sumLines.length * 3.55 + 0.8;
 
-          /* TECHNICAL SKILLS (Inline Bold Labels matching Attached PDF) */
+          /* TECHNICAL SKILLS */
           sectionHeader("Technical Skills");
           var skills = [
             ["Databases & SQL: ", "SQL Server (T-SQL), MySQL, PostgreSQL, Azure SQL, joins, subqueries, CTEs, window functions, ROLLUP, stored procedures, triggers"],
@@ -1528,7 +1522,7 @@
             y += 0.6;
           });
 
-          /* PROJECTS (Title Left, Tech Stack Right — Exact Attached PDF Style) */
+          /* PROJECTS (Only link projects that have a dedicated GitHub repository) */
           sectionHeader("Projects");
           var projects = [
             {
@@ -1552,7 +1546,7 @@
             {
               title: "Admissions, Superstore & Live Azure SQL Dashboards",
               stack: "Power BI, DAX, Power Query, Azure SQL",
-              url: "https://github.com/ajitjadhav11",
+              url: "",
               bullets: [
                 "Built star-schema Power BI dashboards with 10+ Power Query ETL steps, DAX KPI cards, Row-Level Security, and shipping leakage analysis.",
                 "Configured Azure SQL DirectQuery and On-Premises Data Gateway in Power BI Service for automated live reporting."
@@ -1573,7 +1567,11 @@
             doc.setFont("helvetica", "bold");
             doc.setFontSize(8.8);
             doc.setTextColor(INK[0], INK[1], INK[2]);
-            doc.textWithLink(p.title, m, y, { url: p.url });
+            if (p.url) {
+              doc.textWithLink(p.title, m, y, { url: p.url });
+            } else {
+              doc.text(p.title, m, y);
+            }
 
             doc.setFont("helvetica", "italic");
             doc.setFontSize(8.2);
@@ -1585,7 +1583,7 @@
             y += 0.9;
           });
 
-          /* EXPERIENCE (Role | Company Left, Dates Right) */
+          /* EXPERIENCE */
           sectionHeader("Experience");
           var exps = [
             {
