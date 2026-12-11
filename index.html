@@ -6,7 +6,7 @@
   <!-- __SEO_META_START__ -->
   <title>Ajit Jadhav | Data Analyst Portfolio &amp; Resume</title>
   <meta name="author" content="Ajit Jadhav" />
-  <meta property="article:published_time" content="2026-12-12T01:59:00+05:30" />
+  <meta property="article:published_time" content="2026-12-12T02:30:00+05:30" />
   <meta name="description" content="Data Analyst (Immediate Joiner) with 5+ years of corporate experience at TCS &amp; Yardi. SQL Server, Power BI (DAX, RLS), Python, and Advanced Excel." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://ajitjadhav11.github.io/" />
@@ -405,7 +405,7 @@
         <a id="shareEmail" class="share-opt">Email</a>
         <a id="shareX" class="share-opt" target="_blank" rel="noopener noreferrer">X (Twitter)</a>
       </div>
-      <div class="share-url-row"><div class="share-url-box">https://ajitjadhav11.github.io/</div><button type="button" class="btn-copy" data-copy="https://ajitjadhav11.github.io/" style="min-height:40px;">Copy Link</button></div>
+      <div class="share-url-row"><div class="share-url-box" id="shareUrlBox">https://ajitjadhav11.github.io/</div><button type="button" id="shareCopyBtn" class="btn-copy" data-copy="https://ajitjadhav11.github.io/" style="min-height:40px;">Copy Link</button></div>
     </div>
   </div>
 
@@ -789,7 +789,7 @@
 
       function setMenu(o) { $("mobileDrawer").classList.toggle("open", o); $("menuToggle").innerHTML = o?"&times;":"&#9776;"; $("menuToggle").setAttribute("aria-expanded", String(o)); }
       $("menuToggle").onclick = function (e) { e.stopPropagation(); setMenu(!$("mobileDrawer").classList.contains("open")); };
-      $("mobileDrawer").querySelectorAll("a,button").forEach(function (el) { el.onclick = function () { setMenu(false); }; });
+      $("mobileDrawer").querySelectorAll("a,button").forEach(function (el) { el.addEventListener("click", function () { setMenu(false); }); });
       document.addEventListener("click", function (e) { if ($("mobileDrawer").classList.contains("open") && !$("mobileDrawer").contains(e.target) && e.target !== $("menuToggle")) setMenu(false); });
 
       function copySafe(val) {
@@ -810,6 +810,8 @@
           $("shareLinkedin").href = H + "www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(pUrl);
           $("shareEmail").href = "mailto:?subject=" + encodeURIComponent(p.firstName + " " + p.lastName + " | " + p.title + " Portfolio") + "&body=" + encodeURIComponent(txt + "\n\n" + pUrl);
           $("shareX").href = H + "twitter.com/intent/tweet?text=" + encodeURIComponent(txt) + "&url=" + encodeURIComponent(pUrl);
+          if ($("shareUrlBox")) $("shareUrlBox").textContent = pUrl;
+          if ($("shareCopyBtn")) $("shareCopyBtn").setAttribute("data-copy", pUrl);
           openModal($("shareBackdrop")); trk("share_open", {});
         };
       });
@@ -970,13 +972,14 @@
       var QSTOP = { what:1,does:1,have:1,about:1,ajit:1,ajits:1,with:1,from:1,that:1,this:1,tell:1,know:1,your:1,been:1,more:1,show:1,list:1,give:1 };
       function addMsg(t, w) { var d = document.createElement("div"); d.className = "ai-msg " + w; d.textContent = t; $("aiChatLog").appendChild(d); $("aiChatLog").scrollTop = $("aiChatLog").scrollHeight; }
       function answer(q) {
-        var t = q.toLowerCase(), p = PORTFOLIO_DATA.profile;
+        var t = q.toLowerCase(), p = PORTFOLIO_DATA.profile, wc = t.trim().split(/\s+/).length;
         if (/(notice|join|availab|immediate|relocat|location|pune|remote|hybrid)/.test(t)) return p.firstName + " is currently " + p.availabilityShort + " for full-time " + p.title + " roles in " + p.preferredLocations + " (based in " + p.location + ").";
         if (/(contact|email|phone|whatsapp|reach|call|linkedin|github)/.test(t)) return "Reach " + p.firstName + " directly:\n• Email: " + p.email + "\n• Phone / WhatsApp: " + p.phone + "\n• LinkedIn: " + p.linkedin + "\n• GitHub: " + p.github;
+        if (/(resume|cv|download|pdf)/.test(t)) return "Click 'Download Resume' in the top bar or hero section to preview and download " + p.firstName + "'s ATS-friendly PDF resume.";
         if (/(certif|iit|roorkee|degree|education|msc|bsc|physics|award)/.test(t)) return "Education:\n" + PORTFOLIO_DATA.education.map(function (e) { return "• " + e.degree + " (" + e.school + ", " + e.period + ")"; }).join("\n") + "\n\nCertifications:\n" + PORTFOLIO_DATA.certifications.filter(function (c) { return c.includeInResume !== false; }).map(function (c) { return "• " + c.title; }).join("\n");
-        if (/(tcs|yardi|intellipaat|intern|company|employer|work experience)/.test(t)) return "Professional Experience:\n" + PORTFOLIO_DATA.experience.map(function (e) { return "• " + e.role + " at " + e.org + " (" + e.date + ")"; }).join("\n");
-        if (/(summarize|top|all).*(project|portfolio)/.test(t)) return "Projects (" + PORTFOLIO_DATA.projects.length + " total):\n" + PORTFOLIO_DATA.projects.slice(0,6).map(function (pr) { return "• " + pr.title + " [" + pr.stack.join(", ") + "]"; }).join("\n");
-        if (/(core|technical).*(skill|stack)/.test(t)) return "Core Technical Stack:\n" + PORTFOLIO_DATA.skills.map(function (s) { return "• " + s.title + ": " + s.items.slice(0,6).join(", "); }).join("\n");
+        if (/(tcs|yardi|intellipaat|intern|company|employer|experience|career|work history|background)/.test(t)) return "Professional Experience:\n" + PORTFOLIO_DATA.experience.map(function (e) { return "• " + e.role + " at " + e.org + " (" + e.date + ")"; }).join("\n");
+        if (/(summarize|top|all|list|show).*(project|portfolio)/.test(t) || (/\b(projects?|portfolio)\b/.test(t) && wc <= 4 && !/(sql|power|bi|python|ml|excel|azure|walmart|loan|restaurant|ecommerce|capstone|student|tenant|rls|dax)/.test(t))) return "Projects (" + PORTFOLIO_DATA.projects.length + " total):\n" + PORTFOLIO_DATA.projects.slice(0,6).map(function (pr) { return "• " + pr.title + " [" + pr.stack.join(", ") + "]"; }).join("\n");
+        if (/(core|technical|all|list|main).*(skill|stack|tool)/.test(t) || (/\b(skills?|stack|tech stack|tools?)\b/.test(t) && wc <= 5)) return "Core Technical Stack:\n" + PORTFOLIO_DATA.skills.map(function (s) { return "• " + s.title + ": " + s.items.slice(0,6).join(", "); }).join("\n");
 
         var terms = t.replace(/[^a-z0-9+#./-]+/g," ").split(/\s+/).filter(function (w) { return w.length > 1 && !QSTOP[w]; });
         var hits = [];
@@ -1089,7 +1092,7 @@
       }
       function callAi(prompt, c) {
         if (c.provider === "gemini") {
-          return fetch(H + "[generativelanguage.googleapis.com/v1beta/models/](https://generativelanguage.googleapis.com/v1beta/models/)"+encodeURIComponent(c.model)+":generateContent", {
+          return fetch(H + "generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(c.model)+":generateContent", {
             method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": c.key },
             body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json" } })
           }).then(function (r) { if (!r.ok) return r.text().then(function (t) { throw new Error("Gemini ("+r.status+"): "+t.slice(0,120)); }); return r.json(); })
@@ -1102,7 +1105,7 @@
             });
         }
         if (c.provider === "anthropic") {
-          return fetch(H + "[api.anthropic.com/v1/messages](https://api.anthropic.com/v1/messages)", {
+          return fetch(H + "api.anthropic.com/v1/messages", {
             method: "POST", headers: { "Content-Type": "application/json", "x-api-key": c.key, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" },
             body: JSON.stringify({ model: c.model, max_tokens: 1800, temperature: 0.35, system: "Return strictly valid JSON only.", messages: [{ role: "user", content: prompt }] })
           }).then(function (r) { if (!r.ok) return r.text().then(function (t) { throw new Error("Claude ("+r.status+"): "+t.slice(0,120)); }); return r.json(); })
@@ -1112,7 +1115,7 @@
               return parseJson(txt);
             });
         }
-        var ep = { groq: H + "[api.groq.com/openai/v1/chat/completions](https://api.groq.com/openai/v1/chat/completions)", openrouter: H + "openrouter.ai/api/v1/chat/completions", openai: H + "[api.openai.com/v1/chat/completions](https://api.openai.com/v1/chat/completions)", custom: safeUrl(c.url) }[c.provider];
+        var ep = { groq: H + "api.groq.com/openai/v1/chat/completions", openrouter: H + "openrouter.ai/api/v1/chat/completions", openai: H + "api.openai.com/v1/chat/completions", custom: safeUrl(c.url) }[c.provider];
         if (!ep) return Promise.reject(new Error("Enter a valid https:// Custom Endpoint URL."));
         var hdr = { "Content-Type": "application/json", "Authorization": "Bearer " + c.key };
         if (c.provider === "openrouter") { hdr["HTTP-Referer"] = safeUrl(PORTFOLIO_DATA.profile.portfolioUrl) || (H + "ajitjadhav11.github.io/"); hdr["X-Title"] = "Owner Studio"; }
@@ -1408,14 +1411,14 @@
           if (mr.length) PORTFOLIO_DATA.metrics = Array.prototype.map.call(mr, function (r) { return { value: r.querySelector(".mv").value.trim(), label: r.querySelector(".ml").value.trim() }; });
         }
         var pc = document.querySelectorAll("#otProjects [data-pi]");
-        if (pc.length) PORTFOLIO_DATA.projects = Array.prototype.map.call(pc, function (c) { return { title: c.querySelector(".pt").value.trim(), status: c.querySelector(".ps").value.trim(), stack: splitCSV(c.querySelector(".pk").value), categories: splitCSV(c.querySelector(".pc").value), githubUrl: c.querySelector(".pu").value.trim(), demoUrl: c.querySelector(".pd").value.trim(), includeInResume: c.querySelector(".pr-inc").checked, bullets: splitLines(c.querySelector(".pb").value) }; });
+        if (pc.length) PORTFOLIO_DATA.projects = Array.prototype.map.call(pc, function (c) { return { title: c.querySelector(".pt").value.trim(), categories: splitCSV(c.querySelector(".pc").value), status: c.querySelector(".ps").value.trim(), stack: splitCSV(c.querySelector(".pk").value), githubUrl: c.querySelector(".pu").value.trim(), demoUrl: c.querySelector(".pd").value.trim(), includeInResume: c.querySelector(".pr-inc").checked, bullets: splitLines(c.querySelector(".pb").value) }; });
         var ec = document.querySelectorAll("#otExperience [data-ei]");
-        if (ec.length) PORTFOLIO_DATA.experience = Array.prototype.map.call(ec, function (c) { return { role: c.querySelector(".er").value.trim(), date: c.querySelector(".ed").value.trim(), org: c.querySelector(".eo").value.trim(), bullets: splitLines(c.querySelector(".eb").value) }; });
+        if (ec.length) PORTFOLIO_DATA.experience = Array.prototype.map.call(ec, function (c) { return { role: c.querySelector(".er").value.trim(), org: c.querySelector(".eo").value.trim(), date: c.querySelector(".ed").value.trim(), bullets: splitLines(c.querySelector(".eb").value) }; });
         var dc = document.querySelectorAll("#otEducation [data-di]");
-        if (dc.length) PORTFOLIO_DATA.education = Array.prototype.map.call(dc, function (c) { return { degree: c.querySelector(".dg").value.trim(), period: c.querySelector(".dp").value.trim(), school: c.querySelector(".ds").value.trim(), note: c.querySelector(".dn").value.trim() }; });
+        if (dc.length) PORTFOLIO_DATA.education = Array.prototype.map.call(dc, function (c) { return { degree: c.querySelector(".dg").value.trim(), school: c.querySelector(".ds").value.trim(), period: c.querySelector(".dp").value.trim(), note: c.querySelector(".dn").value.trim() }; });
         if ($("edAwT")) PORTFOLIO_DATA.award = { title: $("edAwT").value.trim(), detail: $("edAwD").value.trim() };
         var sc = document.querySelectorAll("#otSkills [data-si]");
-        if (sc.length) PORTFOLIO_DATA.skills = Array.prototype.map.call(sc, function (c, i) { return { id: (PORTFOLIO_DATA.skills[i]&&PORTFOLIO_DATA.skills[i].id)||("sk"+i), title: c.querySelector(".st").value.trim(), filterLabel: c.querySelector(".sf").value.trim(), items: splitCSV(c.querySelector(".sk").value) }; });
+        if (sc.length) PORTFOLIO_DATA.skills = Array.prototype.map.call(sc, function (c, i) { return { id: (PORTFOLIO_DATA.skills[i]&&PORTFOLIO_DATA.skills[i].id)||("sk"+i), filterLabel: c.querySelector(".sf").value.trim(), title: c.querySelector(".st").value.trim(), items: splitCSV(c.querySelector(".sk").value) }; });
         var cc = document.querySelectorAll("#otSkills [data-ci]");
         if (cc.length) PORTFOLIO_DATA.certifications = Array.prototype.map.call(cc, function (c) { return { title: c.querySelector(".ct").value.trim(), detail: c.querySelector(".cd").value.trim(), verifyUrl: c.querySelector(".cu").value.trim(), includeInResume: c.querySelector(".cr").checked }; });
       }
