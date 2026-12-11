@@ -4,7 +4,31 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Ajit Jadhav | Data Analyst Portfolio &amp; Resume</title>
-  <meta name="description" content="Data Analyst portfolio of Ajit Jadhav — 5+ years in data auditing, QA, and reconciliation (TCS, Yardi) with expertise in SQL Server, Power BI, Python, and Advanced Excel." />
+  <meta name="description" content="Data Analyst with 5+ years of corporate experience at TCS &amp; Yardi. Skilled in SQL Server, Power BI (DAX, RLS), Python, and Advanced Excel. Open to Pune / Hybrid / Remote roles." />
+
+  <!-- Google Analytics 4 (G-WS02FCG5JE) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WS02FCG5JE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-WS02FCG5JE');
+  </script>
+
+  <!-- Open Graph & Social Share Preview (LinkedIn, WhatsApp, Naukri) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ajitjadhav11.github.io/" />
+  <meta property="og:title" content="Ajit Jadhav | Data Analyst — SQL, Power BI, Python &amp; Excel" />
+  <meta property="og:description" content="5+ years in data auditing, QA &amp; reconciliation (TCS, Yardi) | Executive PG Cert in Data Science &amp; AI (IIT Roorkee iHUB) | View projects &amp; download ATS PDF resume." />
+  <meta property="og:image" content="https://ajitjadhav11.github.io/profile.jpg" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Ajit Jadhav | Data Analyst Portfolio" />
+  <meta name="twitter:description" content="SQL Server, Power BI, Python &amp; Excel | Pune / Hybrid / Remote" />
+  <meta name="twitter:image" content="https://ajitjadhav11.github.io/profile.jpg" />
+
+  <!-- Inline Branded AJ Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231d4ed8'/%3E%3Cstop offset='100%25' stop-color='%230f766e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-weight='800' font-size='28'%3EAJ%3C/text%3E%3C/svg%3E" />
+
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
   <style>
     /* Default: Dark Mode (Always loads first) */
@@ -201,10 +225,10 @@
       background: var(--primary);
       color: #ffffff;
       border: none;
-      padding: 8px 15px;
+      padding: 8px 14px;
       min-height: 38px;
       border-radius: 9px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
@@ -218,6 +242,18 @@
     .btn-pdf:disabled {
       opacity: 0.7;
       cursor: wait;
+    }
+
+    .btn-pdf-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-pdf-secondary:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary-text);
+      color: var(--primary-soft-text);
     }
 
     .btn-menu {
@@ -270,10 +306,16 @@
       color: var(--primary-text);
     }
 
-    .mobile-drawer .btn-pdf {
+    .mobile-pdf-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .mobile-pdf-grid .btn-pdf {
       width: 100%;
       min-height: 44px;
-      font-size: 0.93rem;
+      font-size: 0.88rem;
     }
 
     /* Main Container */
@@ -446,7 +488,7 @@
       min-height: 40px;
       border-radius: 9px;
       font-family: inherit;
-      font-size: 0.87rem;
+      font-size: 0.86rem;
       font-weight: 500;
       cursor: pointer;
     }
@@ -792,6 +834,13 @@
       overflow-wrap: anywhere;
     }
 
+    .verify-link {
+      font-weight: 700;
+      color: var(--primary-text);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
     .award-box {
       margin-top: 16px;
       background: var(--award-bg);
@@ -815,7 +864,15 @@
       gap: 10px;
     }
 
+    .connect-row {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+    }
+
     .connect-item {
+      flex: 1;
+      min-width: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -843,6 +900,33 @@
       font-weight: 500;
       font-size: 0.83rem;
       overflow-wrap: anywhere;
+    }
+
+    .btn-copy {
+      flex-shrink: 0;
+      padding: 0 13px;
+      min-height: 48px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--primary-text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .btn-copy:hover {
+      border-color: var(--primary-text);
+      background: var(--primary-soft);
+    }
+
+    .btn-copy.copied {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
     }
 
     .connect-form {
@@ -911,11 +995,16 @@
       font-size: 0.94rem;
       font-weight: 700;
       cursor: pointer;
-      transition: background-color 0.2s ease;
+      transition: background-color 0.2s ease, opacity 0.2s ease;
     }
 
     .btn-send:hover {
       background: var(--primary-hover);
+    }
+
+    .btn-send:disabled {
+      opacity: 0.7;
+      cursor: wait;
     }
 
     .form-status {
@@ -1082,7 +1171,7 @@
       }
     }
 
-    /* Ink-Friendly Print Fallback (if Ctrl+P is used or offline) */
+    /* Ink-Friendly Print Fallback */
     @media print {
       :root,
       [data-theme="dark"],
@@ -1152,7 +1241,7 @@
     }
   </style>
 </head>
-<body oncopy="return false;" oncut="return false;" ondragstart="return false;">
+<body ondragstart="return false;">
 
   <header>
     <div class="nav-wrap">
@@ -1177,7 +1266,7 @@
           <span id="themeIcon" aria-hidden="true">&#9728;</span>
           <span id="themeLabel">Light</span>
         </button>
-        <button type="button" class="btn-pdf" data-download-pdf>Download Resume PDF</button>
+        <button type="button" class="btn-pdf" data-download-pdf="onepage">1-Page Resume PDF</button>
         <button
           type="button"
           id="menuToggle"
@@ -1197,7 +1286,10 @@
         <a href="#credentials">Education &amp; Certifications</a>
         <a href="#connect">Connect With Me</a>
       </div>
-      <button type="button" class="btn-pdf" data-download-pdf>Download Resume PDF</button>
+      <div class="mobile-pdf-grid">
+        <button type="button" class="btn-pdf" data-download-pdf="onepage">1-Page PDF</button>
+        <button type="button" class="btn-pdf btn-pdf-secondary" data-download-pdf="full">Full 2-Page PDF</button>
+      </div>
     </div>
   </header>
 
@@ -1206,7 +1298,7 @@
     <section class="hero" aria-label="Profile Summary">
       <div class="hero-inner">
         <div class="hero-content">
-          <div class="hero-badge">Data Analyst &bull; Open to Full-Time Roles &bull; Pune / Remote</div>
+          <div class="hero-badge">Data Analyst &bull; Open to Full-Time Roles &bull; Pune / Hybrid / Remote</div>
           <h1>Ajit Jadhav</h1>
           <div class="hero-role">Data Analyst &mdash; SQL Server &bull; Power BI (DAX / RLS) &bull; Python &bull; Advanced Excel</div>
           <p class="hero-summary">
@@ -1214,10 +1306,10 @@
           </p>
           <div class="contact-bar">
             <a class="contact-pill cta-primary" href="#connect">Connect With Me</a>
-            <button type="button" class="contact-pill cta-accent" data-download-pdf>Download Resume PDF</button>
-            <span class="contact-pill">Pune, India</span>
-            <a class="contact-pill" href="https://www.linkedin.com/in/ajitjadhav11/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a class="contact-pill" href="https://github.com/ajitjadhav11" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <button type="button" class="contact-pill cta-accent" data-download-pdf="onepage">1-Page Resume PDF</button>
+            <button type="button" class="contact-pill" data-download-pdf="full">Full Resume PDF</button>
+            <a class="contact-pill" href="https://www.linkedin.com/in/ajitjadhav11/" target="_blank" rel="noopener noreferrer" data-track-link="hero_linkedin">LinkedIn</a>
+            <a class="contact-pill" href="https://github.com/ajitjadhav11" target="_blank" rel="noopener noreferrer" data-track-link="hero_github">GitHub</a>
           </div>
         </div>
 
@@ -1373,45 +1465,7 @@
               <li>Identified credit cards as the primary revenue driver and evaluated seasonal sales growth alongside customer installment trends.</li>
             </ul>
           </div>
-          <a class="project-link" href="https://github.com/ajitjadhav11/ecommerce-payment-revenue-analytics-sql" target="_blank" rel="noopener noreferrer">View GitHub Repository &rarr;</a>
-        </article>
-
-        <article class="project-card" data-proj-cat="powerbi">
-          <div>
-            <div class="project-top">
-              <h3>State University Admissions &amp; Superstore Shipping Dashboard</h3>
-            </div>
-            <div class="project-stack">
-              <span class="stack-pill">Power BI</span>
-              <span class="stack-pill">DAX</span>
-              <span class="stack-pill">Power Query</span>
-              <span class="stack-pill">Excel</span>
-            </div>
-            <ul>
-              <li>Executed 10+ Power Query ETL steps (append, merge join, pivot/unpivot, split, conditional &amp; index columns) across retail and university datasets.</li>
-              <li>Built top-down and bottom-up executive views using DAX KPIs, geo maps, funnels, scatter plots, and treemaps to uncover shipping cost leakages and funding splits.</li>
-            </ul>
-          </div>
-          <a class="project-link" href="https://github.com/ajitjadhav11" target="_blank" rel="noopener noreferrer">View on GitHub &rarr;</a>
-        </article>
-
-        <article class="project-card" data-proj-cat="powerbi sql">
-          <div>
-            <div class="project-top">
-              <h3>Cloud-Connected Live Sales Dashboard (AdventureWorks)</h3>
-            </div>
-            <div class="project-stack">
-              <span class="stack-pill">Power BI</span>
-              <span class="stack-pill">Azure SQL</span>
-              <span class="stack-pill">DirectQuery</span>
-              <span class="stack-pill">Data Gateway</span>
-            </div>
-            <ul>
-              <li>Architected an end-to-end live reporting pipeline connecting Power BI Desktop to an Azure SQL Database using DirectQuery.</li>
-              <li>Modeled AdventureWorks sales tables into a star schema, deployed to Power BI Service, and configured an On-Premises Data Gateway for live updates.</li>
-            </ul>
-          </div>
-          <a class="project-link" href="https://github.com/ajitjadhav11" target="_blank" rel="noopener noreferrer">View on GitHub &rarr;</a>
+          <a class="project-link" href="https://github.com/ajitjadhav11/ecommerce-payment-revenue-analytics-sql" target="_blank" rel="noopener noreferrer" data-track-link="proj_ecommerce_sql">View GitHub Repository &rarr;</a>
         </article>
 
         <article class="project-card" data-proj-cat="sql">
@@ -1430,7 +1484,7 @@
               <li>Queried AdventureWorks and 4,200+ row Fact/Product/Location datasets using CTEs, DENSE_RANK, and ROLLUP to analyze MoM revenue, COGS, and state-wise profit.</li>
             </ul>
           </div>
-          <a class="project-link" href="https://github.com/ajitjadhav11" target="_blank" rel="noopener noreferrer">View on GitHub &rarr;</a>
+          <a class="project-link" href="https://github.com/ajitjadhav11/SQL-Database-and-Querying-Capstone" target="_blank" rel="noopener noreferrer" data-track-link="proj_sql_capstone">View GitHub Repository &rarr;</a>
         </article>
 
         <article class="project-card" data-proj-cat="python">
@@ -1449,7 +1503,45 @@
               <li>Built a Linear Regression prediction model achieving <strong>91%+ R&sup2; accuracy</strong> to support staffing and profitability planning.</li>
             </ul>
           </div>
-          <a class="project-link" href="https://github.com/ajitjadhav11/Restaurant-Revenue-Prediction" target="_blank" rel="noopener noreferrer">View GitHub Repository &rarr;</a>
+          <a class="project-link" href="https://github.com/ajitjadhav11/Restaurant-Revenue-Prediction" target="_blank" rel="noopener noreferrer" data-track-link="proj_restaurant_py">View GitHub Repository &rarr;</a>
+        </article>
+
+        <article class="project-card" data-proj-cat="powerbi">
+          <div>
+            <div class="project-top">
+              <h3>State University Admissions &amp; Superstore Shipping Dashboard</h3>
+            </div>
+            <div class="project-stack">
+              <span class="stack-pill">Power BI</span>
+              <span class="stack-pill">DAX</span>
+              <span class="stack-pill">Power Query</span>
+              <span class="stack-pill">Excel</span>
+            </div>
+            <ul>
+              <li>Executed 10+ Power Query ETL steps (append, merge join, pivot/unpivot, split, conditional &amp; index columns) across retail and university datasets.</li>
+              <li>Built top-down and bottom-up executive views using DAX KPIs, geo maps, funnels, scatter plots, and treemaps to uncover shipping cost leakages and funding splits.</li>
+            </ul>
+          </div>
+          <a class="project-link" href="https://github.com/ajitjadhav11" target="_blank" rel="noopener noreferrer" data-track-link="proj_superstore_pbi">View GitHub Profile &rarr;</a>
+        </article>
+
+        <article class="project-card" data-proj-cat="powerbi sql">
+          <div>
+            <div class="project-top">
+              <h3>Cloud-Connected Live Sales Dashboard (AdventureWorks)</h3>
+            </div>
+            <div class="project-stack">
+              <span class="stack-pill">Power BI</span>
+              <span class="stack-pill">Azure SQL</span>
+              <span class="stack-pill">DirectQuery</span>
+              <span class="stack-pill">Data Gateway</span>
+            </div>
+            <ul>
+              <li>Architected an end-to-end live reporting pipeline connecting Power BI Desktop to an Azure SQL Database using DirectQuery.</li>
+              <li>Modeled AdventureWorks sales tables into a star schema, deployed to Power BI Service, and configured an On-Premises Data Gateway for live updates.</li>
+            </ul>
+          </div>
+          <a class="project-link" href="https://github.com/ajitjadhav11" target="_blank" rel="noopener noreferrer" data-track-link="proj_adventureworks_pbi">View GitHub Profile &rarr;</a>
         </article>
 
         <article class="project-card" data-proj-cat="python">
@@ -1467,7 +1559,7 @@
               <li>Developed a 12-week store-level regression forecasting model to optimize inventory and supply-demand alignment.</li>
             </ul>
           </div>
-          <a class="project-link" href="https://github.com/ajitjadhav11" target="_blank" rel="noopener noreferrer">View on GitHub &rarr;</a>
+          <a class="project-link" href="https://github.com/ajitjadhav11" target="_blank" rel="noopener noreferrer" data-track-link="proj_walmart_py">View GitHub Profile &rarr;</a>
         </article>
 
         <article class="project-card" data-proj-cat="powerbi">
@@ -1486,7 +1578,7 @@
               <li>Configured role-based Row-Level Security (Rural vs. Urban/Suburban managers) and scheduled 6x daily cloud refreshes in Power BI Service.</li>
             </ul>
           </div>
-          <a class="project-link" href="https://github.com/ajitjadhav11" target="_blank" rel="noopener noreferrer">View on GitHub &rarr;</a>
+          <a class="project-link" href="https://github.com/ajitjadhav11" target="_blank" rel="noopener noreferrer" data-track-link="proj_student_pbi">View GitHub Profile &rarr;</a>
         </article>
 
         <article class="project-card" data-proj-cat="sql powerbi">
@@ -1505,7 +1597,7 @@
               <li>Cleaning duplicates, nulls, and invalid LTV values in T-SQL and building a Power BI risk dashboard with KPI cards, risk heatmaps, and branch drill-downs.</li>
             </ul>
           </div>
-          <a class="project-link" href="https://github.com/ajitjadhav11" target="_blank" rel="noopener noreferrer">Follow on GitHub &rarr;</a>
+          <a class="project-link" href="https://github.com/ajitjadhav11" target="_blank" rel="noopener noreferrer" data-track-link="proj_autoloan">Follow on GitHub &rarr;</a>
         </article>
 
         <article class="project-card" data-proj-cat="python">
@@ -1524,7 +1616,7 @@
               <li>Generating a formatted Excel exceptions report with error counts by rule category and an overall Data Quality Score.</li>
             </ul>
           </div>
-          <a class="project-link" href="https://github.com/ajitjadhav11" target="_blank" rel="noopener noreferrer">Follow on GitHub &rarr;</a>
+          <a class="project-link" href="https://github.com/ajitjadhav11" target="_blank" rel="noopener noreferrer" data-track-link="proj_reconciliation">Follow on GitHub &rarr;</a>
         </article>
       </div>
     </section>
@@ -1614,7 +1706,10 @@
           <ul class="cert-list">
             <li>
               Executive Post Graduate Certification in Data Science &amp; AI
-              <span class="cert-sub">iHUB DivyaSampark @ IIT Roorkee &amp; Intellipaat &bull; Credential ID: IPTIH2411264</span>
+              <span class="cert-sub">
+                iHUB DivyaSampark @ IIT Roorkee &amp; Intellipaat &bull; Credential ID: IPTIH2411264 &bull;
+                <a class="verify-link" href="https://tih.iitr.ac.in/" target="_blank" rel="noopener noreferrer" data-track-link="verify_iitr">Verify at tih.iitr.ac.in</a>
+              </span>
             </li>
             <li>
               Data Science Certification
@@ -1644,26 +1739,36 @@
         <div class="info-card">
           <h3>Direct Contact Channels</h3>
           <p class="connect-intro">
-            Available for full-time Data Analyst, BI Analyst, and Reporting Analyst roles in Pune, Hybrid, or Remote setups. Reach out directly through any channel below:
+            Open to full-time Data Analyst, BI Analyst, and Reporting Analyst roles in <strong>Pune / Hybrid / Remote</strong> setups. Reach out or copy my details in one click:
           </p>
           <div class="connect-links">
-            <a class="connect-item" href="mailto:11.ajitj@gmail.com">
-              <span>Email</span>
-              <small>11.ajitj@gmail.com &rarr;</small>
-            </a>
-            <a class="connect-item" href="tel:+919764974958">
-              <span>Phone</span>
-              <small>+91 9764974958 &rarr;</small>
-            </a>
-            <a class="connect-item" href="https://wa.me/919764974958?text=Hi%20Ajit%2C%20I%20visited%20your%20Data%20Analyst%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer">
+            <div class="connect-row">
+              <a class="connect-item" href="mailto:11.ajitj@gmail.com" data-track-link="contact_email">
+                <span>Email</span>
+                <small>11.ajitj@gmail.com</small>
+              </a>
+              <button type="button" class="btn-copy" data-copy="11.ajitj@gmail.com" data-copy-type="email">Copy</button>
+            </div>
+
+            <div class="connect-row">
+              <a class="connect-item" href="tel:+919764974958" data-track-link="contact_phone">
+                <span>Phone</span>
+                <small>+91 9764974958</small>
+              </a>
+              <button type="button" class="btn-copy" data-copy="+91 9764974958" data-copy-type="phone">Copy</button>
+            </div>
+
+            <a class="connect-item" href="https://wa.me/919764974958?text=Hi%20Ajit%2C%20I%20visited%20your%20Data%20Analyst%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer" data-track-link="contact_whatsapp">
               <span>WhatsApp</span>
               <small>Chat on WhatsApp &rarr;</small>
             </a>
-            <a class="connect-item" href="https://www.linkedin.com/in/ajitjadhav11/" target="_blank" rel="noopener noreferrer">
+
+            <a class="connect-item" href="https://www.linkedin.com/in/ajitjadhav11/" target="_blank" rel="noopener noreferrer" data-track-link="contact_linkedin">
               <span>LinkedIn</span>
               <small>linkedin.com/in/ajitjadhav11 &rarr;</small>
             </a>
-            <a class="connect-item" href="https://github.com/ajitjadhav11" target="_blank" rel="noopener noreferrer">
+
+            <a class="connect-item" href="https://github.com/ajitjadhav11" target="_blank" rel="noopener noreferrer" data-track-link="contact_github">
               <span>GitHub</span>
               <small>github.com/ajitjadhav11 &rarr;</small>
             </a>
@@ -1691,7 +1796,7 @@
               <label for="senderMessage">Message</label>
               <textarea id="senderMessage" name="message" placeholder="Share role details, interview availability, or project questions..." required></textarea>
             </div>
-            <button type="submit" class="btn-send">Send Message</button>
+            <button type="submit" id="sendBtn" class="btn-send">Send Message</button>
             <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
           </form>
         </div>
@@ -1700,12 +1805,42 @@
   </main>
 
   <footer>
-    &copy; 2026 Ajit Jadhav &bull; Data Analyst Portfolio &bull; Pune, Maharashtra, India
+    &copy; 2026 Ajit Jadhav &bull; Data Analyst Portfolio &bull; Pune / Hybrid / Remote
   </footer>
 
   <script>
     (function () {
-      // Always start in Dark Mode on every page load; allow toggling during session
+      /* =====================================================================
+         CONFIG — Google Form Connected (GA4 G-WS02FCG5JE Loaded in <head>)
+         ===================================================================== */
+      var CONFIG = {
+        GOOGLE_FORM_ACTION: "https://docs.google.com/forms/d/e/1FAIpQLSdPVsgZ_swdrpKulz794OTR6l0X__TqqSVBw9AAFCIgz_xSbg/formResponse",
+        GOOGLE_FORM_FIELDS: {
+          name: "entry.277441717",
+          email: "entry.1917242459",
+          subject: "entry.1223529016",
+          message: "entry.991576140"
+        }
+      };
+
+      /* =====================================================================
+         1. Google Analytics 4 Event Tracking Helper
+         ===================================================================== */
+      function trackEvent(eventName, params) {
+        if (typeof window.gtag === "function") {
+          window.gtag("event", eventName, params || {});
+        }
+      }
+
+      document.querySelectorAll("[data-track-link]").forEach(function (link) {
+        link.addEventListener("click", function () {
+          trackEvent("outbound_click", { link_name: link.getAttribute("data-track-link") });
+        });
+      });
+
+      /* =====================================================================
+         2. Always Start in Dark Mode + Session Toggle
+         ===================================================================== */
       var root = document.documentElement;
       var themeToggle = document.getElementById("themeToggle");
       var themeIcon = document.getElementById("themeIcon");
@@ -1727,11 +1862,15 @@
       if (themeToggle) {
         themeToggle.addEventListener("click", function () {
           var current = root.getAttribute("data-theme") || "dark";
-          applyTheme(current === "dark" ? "light" : "dark");
+          var next = current === "dark" ? "light" : "dark";
+          applyTheme(next);
+          trackEvent("theme_toggle", { mode: next });
         });
       }
 
-      // Mobile Navigation Drawer
+      /* =====================================================================
+         3. Mobile Navigation Drawer
+         ===================================================================== */
       var menuToggle = document.getElementById("menuToggle");
       var mobileDrawer = document.getElementById("mobileDrawer");
 
@@ -1768,7 +1907,9 @@
         });
       }
 
-      // Read-only Skill Filter
+      /* =====================================================================
+         4. Read-Only Skill & Project Filters
+         ===================================================================== */
       var skillButtons = document.querySelectorAll("[data-skill-filter]");
       var skillCards = document.querySelectorAll("[data-skill-cat]");
 
@@ -1788,7 +1929,6 @@
         });
       });
 
-      // Read-only Project Filter
       var projButtons = document.querySelectorAll("[data-proj-filter]");
       var projCards = document.querySelectorAll("[data-proj-cat]");
 
@@ -1809,13 +1949,62 @@
         });
       });
 
-      // Direct ATS-Friendly A4 PDF Resume Generator (Vector Text via jsPDF)
-      function generateResumePDF(triggerBtn) {
+      /* =====================================================================
+         5. One-Click Copy Email / Phone Buttons (Works with Copy Protection)
+         ===================================================================== */
+      var allowProgrammaticCopy = false;
+
+      function copyTextSafely(value) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(value);
+        }
+        return new Promise(function (resolve, reject) {
+          try {
+            allowProgrammaticCopy = true;
+            var temp = document.createElement("textarea");
+            temp.value = value;
+            temp.style.position = "fixed";
+            temp.style.opacity = "0";
+            document.body.appendChild(temp);
+            temp.focus();
+            temp.select();
+            document.execCommand("copy");
+            document.body.removeChild(temp);
+            allowProgrammaticCopy = false;
+            resolve();
+          } catch (err) {
+            allowProgrammaticCopy = false;
+            reject(err);
+          }
+        });
+      }
+
+      document.querySelectorAll("[data-copy]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var val = btn.getAttribute("data-copy");
+          var copyType = btn.getAttribute("data-copy-type") || "contact";
+          copyTextSafely(val).then(function () {
+            btn.classList.add("copied");
+            btn.textContent = "Copied!";
+            trackEvent("contact_copy", { contact_type: copyType });
+            setTimeout(function () {
+              btn.classList.remove("copied");
+              btn.textContent = "Copy";
+            }, 1800);
+          });
+        });
+      });
+
+      /* =====================================================================
+         6. ATS-Friendly A4 PDF Resume Generator (1-Page Executive & Full CV)
+         ===================================================================== */
+      function generateResumePDF(mode, triggerBtn) {
         if (!window.jspdf || !window.jspdf.jsPDF) {
           window.print();
           return;
         }
 
+        var isOnePage = mode === "onepage";
         var originalLabel = triggerBtn ? triggerBtn.textContent : "";
         if (triggerBtn) {
           triggerBtn.disabled = true;
@@ -1828,12 +2017,11 @@
 
           var pageW = 210;
           var pageH = 297;
-          var margin = 14;
+          var margin = isOnePage ? 12 : 14;
           var contentW = pageW - margin * 2;
-          var bottomLimit = pageH - 16;
+          var bottomLimit = pageH - (isOnePage ? 10 : 16);
           var y = 0;
 
-          // Color palette
           var NAVY = [15, 23, 42];
           var BLUE = [29, 78, 216];
           var TEAL = [15, 118, 110];
@@ -1841,8 +2029,12 @@
           var MUTED = [71, 85, 105];
           var RULE = [203, 213, 225];
 
+          var fontBody = isOnePage ? 8.1 : 9;
+          var lineStep = isOnePage ? 3.45 : 4;
+          var bulletGap = isOnePage ? 0.65 : 1.2;
+
           function ensureSpace(needed) {
-            if (y + needed > bottomLimit) {
+            if (!isOnePage && y + needed > bottomLimit) {
               doc.addPage();
               doc.setFillColor(30, 58, 138);
               doc.rect(0, 0, pageW, 2.5, "F");
@@ -1852,63 +2044,63 @@
 
           function drawSectionTitle(title) {
             ensureSpace(14);
-            y += 3.5;
+            y += isOnePage ? 2.1 : 3.5;
             doc.setFont("helvetica", "bold");
-            doc.setFontSize(10.5);
+            doc.setFontSize(isOnePage ? 9.5 : 10.5);
             doc.setTextColor(BLUE[0], BLUE[1], BLUE[2]);
             doc.text(title.toUpperCase(), margin, y);
-            y += 1.8;
+            y += isOnePage ? 1.3 : 1.8;
             doc.setDrawColor(RULE[0], RULE[1], RULE[2]);
-            doc.setLineWidth(0.35);
+            doc.setLineWidth(0.32);
             doc.line(margin, y, pageW - margin, y);
             doc.setDrawColor(BLUE[0], BLUE[1], BLUE[2]);
-            doc.setLineWidth(0.9);
-            doc.line(margin, y, margin + 24, y);
-            y += 4.8;
+            doc.setLineWidth(0.85);
+            doc.line(margin, y, margin + 22, y);
+            y += isOnePage ? 3.8 : 4.8;
           }
 
           function drawBullet(text) {
             doc.setFont("helvetica", "normal");
-            doc.setFontSize(9);
-            var lines = doc.splitTextToSize(text, contentW - 5.5);
-            ensureSpace(lines.length * 4 + 1.5);
+            doc.setFontSize(fontBody);
+            var lines = doc.splitTextToSize(text, contentW - 4.8);
+            ensureSpace(lines.length * lineStep + bulletGap);
             doc.setFillColor(BLUE[0], BLUE[1], BLUE[2]);
-            doc.circle(margin + 1.4, y - 1.1, 0.65, "F");
+            doc.circle(margin + 1.2, y - 0.95, 0.55, "F");
             doc.setTextColor(BODY[0], BODY[1], BODY[2]);
-            doc.text(lines, margin + 4.8, y);
-            y += lines.length * 4 + 1.2;
+            doc.text(lines, margin + 4.2, y);
+            y += lines.length * lineStep + bulletGap;
           }
 
           // Top Accent Bar
           doc.setFillColor(30, 58, 138);
-          doc.rect(0, 0, pageW, 4, "F");
+          doc.rect(0, 0, pageW, isOnePage ? 3 : 4, "F");
 
           // Executive Header
-          y = 14.5;
+          y = isOnePage ? 11.5 : 14.5;
           doc.setFont("helvetica", "bold");
-          doc.setFontSize(20);
+          doc.setFontSize(isOnePage ? 17.5 : 20);
           doc.setTextColor(NAVY[0], NAVY[1], NAVY[2]);
           doc.text("AJIT JADHAV", margin, y);
 
-          y += 5.5;
+          y += isOnePage ? 4.5 : 5.5;
           doc.setFont("helvetica", "bold");
-          doc.setFontSize(10.2);
+          doc.setFontSize(isOnePage ? 9.2 : 10.2);
           doc.setTextColor(BLUE[0], BLUE[1], BLUE[2]);
           doc.text("Data Analyst  |  SQL Server  |  Power BI (DAX & RLS)  |  Python  |  Advanced Excel", margin, y);
 
-          // Contact Row 1 (Location | Phone | Clickable Email)
-          y += 5.5;
+          // Contact Row 1
+          y += isOnePage ? 4.4 : 5.5;
           doc.setFont("helvetica", "normal");
-          doc.setFontSize(8.8);
+          doc.setFontSize(isOnePage ? 8.1 : 8.8);
           doc.setTextColor(MUTED[0], MUTED[1], MUTED[2]);
-          var part1 = "Pune, Maharashtra, India   |   +91 9764974958   |   ";
+          var part1 = "Pune, India (Pune / Hybrid / Remote)   |   +91 9764974958   |   ";
           doc.text(part1, margin, y);
           var emailX = margin + doc.getTextWidth(part1);
           doc.setTextColor(BLUE[0], BLUE[1], BLUE[2]);
           doc.textWithLink("11.ajitj@gmail.com", emailX, y, { url: "mailto:11.ajitj@gmail.com" });
 
-          // Contact Row 2 (Clickable LinkedIn | GitHub)
-          y += 4.6;
+          // Contact Row 2
+          y += isOnePage ? 3.8 : 4.6;
           doc.setTextColor(MUTED[0], MUTED[1], MUTED[2]);
           var liLabel = "LinkedIn: ";
           doc.text(liLabel, margin, y);
@@ -1917,54 +2109,70 @@
           var liText = "linkedin.com/in/ajitjadhav11";
           doc.textWithLink(liText, liX, y, { url: "https://www.linkedin.com/in/ajitjadhav11/" });
 
-          var sepX = liX + doc.getTextWidth(liText);
+          var sep1X = liX + doc.getTextWidth(liText);
           doc.setTextColor(MUTED[0], MUTED[1], MUTED[2]);
-          var sepText = "   |   GitHub: ";
-          doc.text(sepText, sepX, y);
-          var ghX = sepX + doc.getTextWidth(sepText);
+          var sep1 = "   |   GitHub: ";
+          doc.text(sep1, sep1X, y);
+          var ghX = sep1X + doc.getTextWidth(sep1);
           doc.setTextColor(BLUE[0], BLUE[1], BLUE[2]);
-          doc.textWithLink("github.com/ajitjadhav11", ghX, y, { url: "https://github.com/ajitjadhav11" });
+          var ghText = "github.com/ajitjadhav11";
+          doc.textWithLink(ghText, ghX, y, { url: "https://github.com/ajitjadhav11" });
 
-          y += 3.5;
+          var sep2X = ghX + doc.getTextWidth(ghText);
+          doc.setTextColor(MUTED[0], MUTED[1], MUTED[2]);
+          var sep2 = "   |   Portfolio: ";
+          doc.text(sep2, sep2X, y);
+          var pfX = sep2X + doc.getTextWidth(sep2);
+          doc.setTextColor(BLUE[0], BLUE[1], BLUE[2]);
+          doc.textWithLink("ajitjadhav11.github.io", pfX, y, { url: "https://ajitjadhav11.github.io/" });
+
+          y += isOnePage ? 2.5 : 3.5;
           doc.setDrawColor(RULE[0], RULE[1], RULE[2]);
-          doc.setLineWidth(0.4);
+          doc.setLineWidth(0.35);
           doc.line(margin, y, pageW - margin, y);
-          y += 3;
+          y += isOnePage ? 1.8 : 3;
 
           // Professional Summary
           drawSectionTitle("Professional Summary");
           doc.setFont("helvetica", "normal");
-          doc.setFontSize(9.1);
+          doc.setFontSize(fontBody);
           doc.setTextColor(BODY[0], BODY[1], BODY[2]);
-          var summary =
-            "Analytical and results-driven Data Analyst with an M.Sc. in Physics and 5+ years of corporate experience in financial and real estate data auditing, regulatory compliance validation, quality assurance, and reconciliation at TCS and Yardi. Backed by an Executive Post Graduate Certification in Data Science & AI from iHUB DivyaSampark, IIT Roorkee, with hands-on analytics projects across SQL Server, Azure SQL DirectQuery, Power BI, Python, and Excel. Proven track record in catching cross-system discrepancies, automating reconciliation workflows, and translating complex operational datasets into executive KPI dashboards.";
+          var summary = isOnePage
+            ? "Data Analyst with an M.Sc. in Physics and 5+ years of corporate experience in financial and real estate data auditing, compliance validation, QA, and reconciliation at TCS and Yardi. Backed by an Executive PG Certification in Data Science & AI (IIT Roorkee iHUB DivyaSampark), with end-to-end projects in SQL Server, Power BI (DAX, Power Query, RLS), Python, and Advanced Excel."
+            : "Analytical and results-driven Data Analyst with an M.Sc. in Physics and 5+ years of corporate experience in financial and real estate data auditing, regulatory compliance validation, quality assurance, and reconciliation at TCS and Yardi. Backed by an Executive Post Graduate Certification in Data Science & AI from iHUB DivyaSampark, IIT Roorkee, with hands-on analytics projects across SQL Server, Azure SQL DirectQuery, Power BI, Python, and Excel. Proven track record in catching cross-system discrepancies, automating reconciliation workflows, and translating complex operational datasets into executive KPI dashboards.";
           var summaryLines = doc.splitTextToSize(summary, contentW);
           doc.text(summaryLines, margin, y);
-          y += summaryLines.length * 4.1 + 1.5;
+          y += summaryLines.length * lineStep + (isOnePage ? 0.6 : 1.5);
 
-          // Technical Skills (Two-Column Aligned Block)
+          // Technical Skills
           drawSectionTitle("Technical Skills");
-          var skillRows = [
-            ["Querying & Databases", "SQL Server (T-SQL), MySQL, PostgreSQL, Azure SQL, DDL/DML, Relational Schema Design, Complex JOINs, Subqueries, CTEs, Window Functions, ROLLUP, Stored Procedures, Triggers"],
-            ["BI & Visualization", "Microsoft Power BI (DAX, Power Query ETL, Star Schema Modeling, Row-Level Security, DirectQuery, Data Gateway, Power BI Service), Tableau, Matplotlib, Seaborn, Plotly"],
-            ["Python & Analytics", "Python (Pandas, NumPy, Scikit-Learn), R, Exploratory Data Analysis (EDA), Regression Modeling, Time-Series Forecasting, Hypothesis & Statistical Analysis"],
-            ["Excel & Data Quality", "Pivot Tables, XLOOKUP/VLOOKUP, INDEX/MATCH, Data Validation Rules, Automated Reconciliation, Data Auditing & QA, Root Cause Analysis (RCA), HUD Compliance, KPI/SLA Tracking"],
-            ["Tools & Ecosystem", "SSMS, Git, GitHub, Jupyter Notebook, Apache Spark (Foundations), Stakeholder Reporting, Data Cleaning & ETL"]
-          ];
+          var skillRows = isOnePage
+            ? [
+                ["SQL & Databases", "SQL Server (T-SQL), MySQL, PostgreSQL, Azure SQL, JOINs, CTEs, Window Functions, ROLLUP, Stored Procedures, Triggers, Schema Design"],
+                ["BI & Visualization", "Power BI (DAX, Power Query ETL, Star Schema, Row-Level Security, DirectQuery, Data Gateway, Power BI Service), Tableau, Matplotlib, Seaborn"],
+                ["Python & Analytics", "Python (Pandas, NumPy, Scikit-Learn), R, Exploratory Data Analysis (EDA), Regression Modeling, Time-Series Forecasting, Statistics"],
+                ["Excel & Tools", "Pivot Tables, XLOOKUP/VLOOKUP, INDEX/MATCH, Data Validation, Automated Reconciliation, RCA, HUD Audits, SSMS, Git, GitHub, Jupyter"]
+              ]
+            : [
+                ["Querying & Databases", "SQL Server (T-SQL), MySQL, PostgreSQL, Azure SQL, DDL/DML, Relational Schema Design, Complex JOINs, Subqueries, CTEs, Window Functions, ROLLUP, Stored Procedures, Triggers"],
+                ["BI & Visualization", "Microsoft Power BI (DAX, Power Query ETL, Star Schema Modeling, Row-Level Security, DirectQuery, Data Gateway, Power BI Service), Tableau, Matplotlib, Seaborn, Plotly"],
+                ["Python & Analytics", "Python (Pandas, NumPy, Scikit-Learn), R, Exploratory Data Analysis (EDA), Regression Modeling, Time-Series Forecasting, Hypothesis & Statistical Analysis"],
+                ["Excel & Data Quality", "Pivot Tables, XLOOKUP/VLOOKUP, INDEX/MATCH, Data Validation Rules, Automated Reconciliation, Data Auditing & QA, Root Cause Analysis (RCA), HUD Compliance, KPI/SLA Tracking"],
+                ["Tools & Ecosystem", "SSMS, Git, GitHub, Jupyter Notebook, Apache Spark (Foundations), Stakeholder Reporting, Data Cleaning & ETL"]
+              ];
 
-          var labelColW = 42;
-          var valColX = margin + labelColW + 3;
-          var valColW = contentW - labelColW - 3;
+          var labelColW = isOnePage ? 33 : 42;
+          var valColX = margin + labelColW + 2.5;
+          var valColW = contentW - labelColW - 2.5;
 
           skillRows.forEach(function (row) {
             doc.setFont("helvetica", "normal");
-            doc.setFontSize(8.9);
+            doc.setFontSize(fontBody);
             var valLines = doc.splitTextToSize(row[1], valColW);
-            var rowH = valLines.length * 4 + 1.6;
+            var rowH = valLines.length * lineStep + (isOnePage ? 0.8 : 1.6);
             ensureSpace(rowH);
 
             doc.setFont("helvetica", "bold");
-            doc.setFontSize(8.9);
             doc.setTextColor(NAVY[0], NAVY[1], NAVY[2]);
             doc.text(row[0] + ":", margin, y);
 
@@ -1976,235 +2184,300 @@
 
           // Professional Experience
           drawSectionTitle("Professional Experience");
-          var experiences = [
-            {
-              role: "Data Analytics / Data Science Intern",
-              org: "Intellipaat Software Solutions Pvt. Ltd. - Pune, India (Remote)",
-              date: "Apr 2025 - Apr 2026",
-              bullets: [
-                "Extracted, cleaned, and transformed large structured datasets using Python (Pandas, NumPy) and SQL Server to improve reporting readiness and analytical accuracy.",
-                "Designed and deployed interactive Power BI dashboards with DAX calculations, Power Query ETL, and Row-Level Security (RLS) to automate recurring KPI reporting.",
-                "Established DirectQuery connections between Azure SQL Database and Power BI Desktop, configuring Power BI Service dashboards and On-Premises Data Gateways.",
-                "Implemented automated SQL Stored Procedures, Triggers, and analytical queries to streamline recurring metric extraction and real-time alert workflows."
+          var experiences = isOnePage
+            ? [
+                {
+                  role: "Data Analytics / Data Science Intern",
+                  org: "Intellipaat Software Solutions Pvt. Ltd. (Remote)",
+                  date: "Apr 2025 - Apr 2026",
+                  bullets: [
+                    "Cleaned and transformed large structured datasets with Python (Pandas, NumPy) and SQL Server; built interactive Power BI dashboards with DAX, Power Query ETL, and Row-Level Security (RLS).",
+                    "Configured Azure SQL DirectQuery pipelines, On-Premises Data Gateways, and automated SQL Stored Procedures and Triggers for recurring KPI reporting."
+                  ]
+                },
+                {
+                  role: "Associate Compliance Auditor",
+                  org: "Yardi Software India Pvt. Ltd. - Pune",
+                  date: "Sep 2023 - Apr 2025",
+                  bullets: [
+                    "Audited and reconciled complex multi-property tenant income datasets and audit trails to ensure 100% compliance with federal U.S. HUD standards.",
+                    "Built advanced Excel reconciliation models (Pivot Tables, nested lookups, XLOOKUP, validation rules) and collaborated with engineering/data ops on Root Cause Analysis (RCA) for recurring anomalies."
+                  ]
+                },
+                {
+                  role: "Process Associate - Consumer Lending (USAA Bank Project)",
+                  org: "Tata Consultancy Services (TCS) - Pune",
+                  date: "Jan 2020 - Jul 2023",
+                  bullets: [
+                    "Verified high-volume auto loan applications (credit metrics, member records, Loan-to-Value ratios) and ran QA cross-checks against dealership records to flag discrepancies and mitigate financial risk.",
+                    "Maintained high accuracy across thousands of loan records under strict daily SLAs; received the Service & Commitment Award (January 6, 2023)."
+                  ]
+                }
               ]
-            },
-            {
-              role: "Associate Compliance Auditor",
-              org: "Yardi Software India Pvt. Ltd. - Pune, India",
-              date: "Sep 2023 - Apr 2025",
-              bullets: [
-                "Conducted rigorous data validation, audit trail verification, and structural reconciliation of complex tenant income datasets to uphold 100% federal U.S. HUD compliance standards.",
-                "Engineered advanced Excel reconciliation models (Pivot Tables, nested lookups, XLOOKUP/VLOOKUP, and validation rules) to catch reporting errors prior to regulatory submission.",
-                "Partnered with software engineering and data operations teams to perform root cause analysis (RCA) on recurring anomalies, close data gaps, and improve reporting velocity.",
-                "Audited multi-property affordable housing portfolios and supported team-level quality checks to ensure accurate documentation compliance."
-              ]
-            },
-            {
-              role: "Process Associate - Consumer Lending (USAA Bank Project)",
-              org: "Tata Consultancy Services (TCS) - Pune, India",
-              date: "Jan 2020 - Jul 2023",
-              bullets: [
-                "Audited and verified high-volume auto loan applications, evaluating credit metrics, member records, vehicle valuations, and Loan-to-Value (LTV) ratios against underwriting limits.",
-                "Executed proactive Quality Assurance (QA) cross-checks between applicant files and dealership records to isolate data discrepancies and trigger fraud reviews when required.",
-                "Maintained consistently high accuracy across thousands of loan records under strict daily SLA production deadlines while collaborating with lending teams to streamline workflows.",
-                "Recognized with the Service & Commitment Award (January 6, 2023) for sustained process accuracy, SLA adherence, and operational excellence."
-              ]
-            }
-          ];
+            : [
+                {
+                  role: "Data Analytics / Data Science Intern",
+                  org: "Intellipaat Software Solutions Pvt. Ltd. - Pune, India (Remote)",
+                  date: "Apr 2025 - Apr 2026",
+                  bullets: [
+                    "Extracted, cleaned, and transformed large structured datasets using Python (Pandas, NumPy) and SQL Server to improve reporting readiness and analytical accuracy.",
+                    "Designed and deployed interactive Power BI dashboards with DAX calculations, Power Query ETL, and Row-Level Security (RLS) to automate recurring KPI reporting.",
+                    "Established DirectQuery connections between Azure SQL Database and Power BI Desktop, configuring Power BI Service dashboards and On-Premises Data Gateways.",
+                    "Implemented automated SQL Stored Procedures, Triggers, and analytical queries to streamline recurring metric extraction and real-time alert workflows."
+                  ]
+                },
+                {
+                  role: "Associate Compliance Auditor",
+                  org: "Yardi Software India Pvt. Ltd. - Pune, India",
+                  date: "Sep 2023 - Apr 2025",
+                  bullets: [
+                    "Conducted rigorous data validation, audit trail verification, and structural reconciliation of complex tenant income datasets to uphold 100% federal U.S. HUD compliance standards.",
+                    "Engineered advanced Excel reconciliation models (Pivot Tables, nested lookups, XLOOKUP/VLOOKUP, and validation rules) to catch reporting errors prior to regulatory submission.",
+                    "Partnered with software engineering and data operations teams to perform root cause analysis (RCA) on recurring anomalies, close data gaps, and improve reporting velocity.",
+                    "Audited multi-property affordable housing portfolios and supported team-level quality checks to ensure accurate documentation compliance."
+                  ]
+                },
+                {
+                  role: "Process Associate - Consumer Lending (USAA Bank Project)",
+                  org: "Tata Consultancy Services (TCS) - Pune, India",
+                  date: "Jan 2020 - Jul 2023",
+                  bullets: [
+                    "Audited and verified high-volume auto loan applications, evaluating credit metrics, member records, vehicle valuations, and Loan-to-Value (LTV) ratios against underwriting limits.",
+                    "Executed proactive Quality Assurance (QA) cross-checks between applicant files and dealership records to isolate data discrepancies and trigger fraud reviews when required.",
+                    "Maintained consistently high accuracy across thousands of loan records under strict daily SLA production deadlines while collaborating with lending teams to streamline workflows.",
+                    "Recognized with the Service & Commitment Award (January 6, 2023) for sustained process accuracy, SLA adherence, and operational excellence."
+                  ]
+                }
+              ];
 
           experiences.forEach(function (exp) {
             ensureSpace(22);
             doc.setFont("helvetica", "bold");
-            doc.setFontSize(10);
+            doc.setFontSize(isOnePage ? 9 : 10);
             doc.setTextColor(NAVY[0], NAVY[1], NAVY[2]);
             doc.text(exp.role, margin, y);
 
             doc.setFont("helvetica", "bold");
-            doc.setFontSize(8.8);
+            doc.setFontSize(isOnePage ? 8 : 8.8);
             doc.setTextColor(MUTED[0], MUTED[1], MUTED[2]);
             doc.text(exp.date, pageW - margin, y, { align: "right" });
 
-            y += 4.3;
+            y += isOnePage ? 3.5 : 4.3;
             doc.setFont("helvetica", "bold");
-            doc.setFontSize(8.9);
+            doc.setFontSize(isOnePage ? 8.1 : 8.9);
             doc.setTextColor(BLUE[0], BLUE[1], BLUE[2]);
             doc.text(exp.org, margin, y);
-            y += 4.5;
+            y += isOnePage ? 3.7 : 4.5;
 
             exp.bullets.forEach(function (b) {
               drawBullet(b);
             });
-            y += 1.8;
+            y += isOnePage ? 0.7 : 1.8;
           });
 
-          // Key Data Analytics Projects
+          // Key Projects
           drawSectionTitle("Key Data Analytics Projects");
-          var projects = [
-            {
-              title: "E-Commerce Revenue & Payment Analytics",
-              stack: "SQL Server, T-SQL, Window Functions",
-              url: "https://github.com/ajitjadhav11/ecommerce-payment-revenue-analytics-sql",
-              bullets: [
-                "Analyzed 100,000+ commercial transaction records in SQL Server using multi-table JOINs, aggregations, and window functions.",
-                "Identified credit cards as the primary revenue driver and evaluated seasonal sales growth alongside customer installment trends."
+          var projects = isOnePage
+            ? [
+                {
+                  title: "E-Commerce Revenue & Payment Analytics",
+                  stack: "SQL Server, T-SQL, Window Functions",
+                  url: "https://github.com/ajitjadhav11/ecommerce-payment-revenue-analytics-sql",
+                  bullets: [
+                    "Analyzed 100,000+ commercial transaction records using multi-table JOINs, aggregations, and window functions to identify credit cards as the primary revenue driver and track seasonal installment patterns."
+                  ]
+                },
+                {
+                  title: "SQL Capstone: Relational Database Design & Enterprise Analytics",
+                  stack: "SQL Server, T-SQL, SSMS, Stored Procedures, Triggers",
+                  url: "https://github.com/ajitjadhav11/SQL-Database-and-Querying-Capstone",
+                  bullets: [
+                    "Designed a normalized multi-table relational schema with foreign keys, Stored Procedures, and audit Triggers; queried AdventureWorks & 4,200+ row sales datasets using CTEs, DENSE_RANK, and ROLLUP."
+                  ]
+                },
+                {
+                  title: "Restaurant Revenue & Operations Trend Analysis",
+                  stack: "Python, Pandas, Scikit-Learn, Seaborn",
+                  url: "https://github.com/ajitjadhav11/Restaurant-Revenue-Prediction",
+                  bullets: [
+                    "Conducted EDA on sales and order volumes to pinpoint peak hours and built a Linear Regression model achieving 91%+ R-squared accuracy for staffing and revenue optimization."
+                  ]
+                },
+                {
+                  title: "State University Admissions, Superstore & Live Azure SQL Dashboards",
+                  stack: "Power BI, DAX, Power Query, Azure SQL DirectQuery, RLS",
+                  url: "https://github.com/ajitjadhav11",
+                  bullets: [
+                    "Built star-schema Power BI dashboards combining 10+ Power Query ETL transforms, custom DAX KPIs, Row-Level Security (RLS), and live Azure SQL DirectQuery via Data Gateway."
+                  ]
+                }
               ]
-            },
-            {
-              title: "State University Admissions & Superstore Shipping Dashboard",
-              stack: "Power BI, DAX, Power Query, Excel",
-              url: "https://github.com/ajitjadhav11",
-              bullets: [
-                "Executed 10+ Power Query ETL steps (append, merge join, pivot/unpivot, split, conditional & index columns) across retail and university datasets.",
-                "Built top-down and bottom-up executive views using DAX KPIs, geo maps, funnels, scatter plots, and treemaps to uncover shipping cost leakages and funding splits."
-              ]
-            },
-            {
-              title: "Cloud-Connected Live Sales Dashboard (AdventureWorks)",
-              stack: "Power BI, Azure SQL, DirectQuery, Data Gateway",
-              url: "https://github.com/ajitjadhav11",
-              bullets: [
-                "Architected an end-to-end live reporting pipeline connecting Power BI Desktop to an Azure SQL Database using DirectQuery.",
-                "Modeled AdventureWorks sales tables into a star schema, deployed to Power BI Service, and configured an On-Premises Data Gateway for automated live updates."
-              ]
-            },
-            {
-              title: "SQL Capstone: Relational Database Design & Enterprise Analytics",
-              stack: "SQL Server, T-SQL, SSMS, Stored Procedures",
-              url: "https://github.com/ajitjadhav11",
-              bullets: [
-                "Designed a normalized multi-table relational schema from scratch using DDL with primary/foreign keys, reusable Stored Procedures, and audit-logging Triggers.",
-                "Queried AdventureWorks and 4,200+ row Fact/Product/Location datasets using CTEs, DENSE_RANK, and ROLLUP to analyze MoM revenue, COGS, and state-wise profit."
-              ]
-            },
-            {
-              title: "Restaurant Revenue & Operations Trend Analysis",
-              stack: "Python, Pandas, Scikit-Learn, Seaborn",
-              url: "https://github.com/ajitjadhav11/Restaurant-Revenue-Prediction",
-              bullets: [
-                "Performed EDA on order volumes, sales, and operational attributes to pinpoint primary revenue drivers and peak operating hours.",
-                "Built a Linear Regression prediction model achieving 91%+ R-squared accuracy to support staffing and profitability planning."
-              ]
-            },
-            {
-              title: "Retail Sales Forecasting & Demand Analysis (Walmart)",
-              stack: "Python, Scikit-Learn, Pandas",
-              url: "https://github.com/ajitjadhav11",
-              bullets: [
-                "Analyzed 6,435 weekly sales records across 45 retail stores to evaluate seasonal spikes and sensitivity to CPI, unemployment rate, fuel price, and temperature.",
-                "Developed a 12-week store-level regression forecasting model to optimize inventory and supply-demand alignment."
-              ]
-            },
-            {
-              title: "Student Spending & Row-Level Security (RLS) BI Solution",
-              stack: "Power BI, RLS, DAX, Power BI Service",
-              url: "https://github.com/ajitjadhav11",
-              bullets: [
-                "Built conditional-formatted tables, age-by-setting matrices, funnel charts, scatter/SandDance visuals, and Q&A views on retail student survey data.",
-                "Configured role-based Row-Level Security (Rural vs. Urban/Suburban managers) and scheduled 6x daily cloud refreshes in Power BI Service."
-              ]
-            },
-            {
-              title: "Auto Loan Risk & LTV Analysis + Tenant Reconciliation Audit (In Progress)",
-              stack: "SQL Server, Power BI, Python, Excel",
-              url: "https://github.com/ajitjadhav11",
-              bullets: [
-                "Analyzing a 20,000-loan auto portfolio in T-SQL & Power BI to quantify LTV, credit score, and DTI default risk via heatmaps and branch drill-downs.",
-                "Building a Pandas reconciliation workflow to flag multi-system tenant mismatches and generate an Excel exceptions report with a Data Quality Score."
-              ]
-            }
-          ];
+            : [
+                {
+                  title: "E-Commerce Revenue & Payment Analytics",
+                  stack: "SQL Server, T-SQL, Window Functions",
+                  url: "https://github.com/ajitjadhav11/ecommerce-payment-revenue-analytics-sql",
+                  bullets: [
+                    "Analyzed 100,000+ commercial transaction records in SQL Server using multi-table JOINs, aggregations, and window functions.",
+                    "Identified credit cards as the primary revenue driver and evaluated seasonal sales growth alongside customer installment trends."
+                  ]
+                },
+                {
+                  title: "SQL Capstone: Relational Database Design & Enterprise Analytics",
+                  stack: "SQL Server, T-SQL, SSMS, Stored Procedures",
+                  url: "https://github.com/ajitjadhav11/SQL-Database-and-Querying-Capstone",
+                  bullets: [
+                    "Designed a normalized multi-table relational schema from scratch using DDL with primary/foreign keys, reusable Stored Procedures, and audit-logging Triggers.",
+                    "Queried AdventureWorks and 4,200+ row Fact/Product/Location datasets using CTEs, DENSE_RANK, and ROLLUP to analyze MoM revenue, COGS, and state-wise profit."
+                  ]
+                },
+                {
+                  title: "Restaurant Revenue & Operations Trend Analysis",
+                  stack: "Python, Pandas, Scikit-Learn, Seaborn",
+                  url: "https://github.com/ajitjadhav11/Restaurant-Revenue-Prediction",
+                  bullets: [
+                    "Performed EDA on order volumes, sales, and operational attributes to pinpoint primary revenue drivers and peak operating hours.",
+                    "Built a Linear Regression prediction model achieving 91%+ R-squared accuracy to support staffing and profitability planning."
+                  ]
+                },
+                {
+                  title: "State University Admissions & Superstore Shipping Dashboard",
+                  stack: "Power BI, DAX, Power Query, Excel",
+                  url: "https://github.com/ajitjadhav11",
+                  bullets: [
+                    "Executed 10+ Power Query ETL steps (append, merge join, pivot/unpivot, split, conditional & index columns) across retail and university datasets.",
+                    "Built top-down and bottom-up executive views using DAX KPIs, geo maps, funnels, scatter plots, and treemaps to uncover shipping cost leakages and funding splits."
+                  ]
+                },
+                {
+                  title: "Cloud-Connected Live Sales Dashboard (AdventureWorks)",
+                  stack: "Power BI, Azure SQL, DirectQuery, Data Gateway",
+                  url: "https://github.com/ajitjadhav11",
+                  bullets: [
+                    "Architected an end-to-end live reporting pipeline connecting Power BI Desktop to an Azure SQL Database using DirectQuery.",
+                    "Modeled AdventureWorks sales tables into a star schema, deployed to Power BI Service, and configured an On-Premises Data Gateway for automated live updates."
+                  ]
+                },
+                {
+                  title: "Retail Sales Forecasting & Demand Analysis (Walmart)",
+                  stack: "Python, Scikit-Learn, Pandas",
+                  url: "https://github.com/ajitjadhav11",
+                  bullets: [
+                    "Analyzed 6,435 weekly sales records across 45 retail stores to evaluate seasonal spikes and sensitivity to CPI, unemployment rate, fuel price, and temperature.",
+                    "Developed a 12-week store-level regression forecasting model to optimize inventory and supply-demand alignment."
+                  ]
+                },
+                {
+                  title: "Student Spending & Row-Level Security (RLS) BI Solution",
+                  stack: "Power BI, RLS, DAX, Power BI Service",
+                  url: "https://github.com/ajitjadhav11",
+                  bullets: [
+                    "Built conditional-formatted tables, age-by-setting matrices, funnel charts, scatter/SandDance visuals, and Q&A views on retail student survey data.",
+                    "Configured role-based Row-Level Security (Rural vs. Urban/Suburban managers) and scheduled 6x daily cloud refreshes in Power BI Service."
+                  ]
+                },
+                {
+                  title: "Auto Loan Risk & LTV Analysis + Tenant Reconciliation Audit (In Progress)",
+                  stack: "SQL Server, Power BI, Python, Excel",
+                  url: "https://github.com/ajitjadhav11",
+                  bullets: [
+                    "Analyzing a 20,000-loan auto portfolio in T-SQL & Power BI to quantify LTV, credit score, and DTI default risk via heatmaps and branch drill-downs.",
+                    "Building a Pandas reconciliation workflow to flag multi-system tenant mismatches and generate an Excel exceptions report with a Data Quality Score."
+                  ]
+                }
+              ];
 
           projects.forEach(function (proj) {
             ensureSpace(22);
             doc.setFont("helvetica", "bold");
-            doc.setFontSize(9.6);
+            doc.setFontSize(isOnePage ? 8.8 : 9.6);
             doc.setTextColor(NAVY[0], NAVY[1], NAVY[2]);
             doc.text(proj.title, margin, y);
 
             doc.setFont("helvetica", "bold");
-            doc.setFontSize(8.3);
+            doc.setFontSize(isOnePage ? 7.8 : 8.3);
             doc.setTextColor(BLUE[0], BLUE[1], BLUE[2]);
             var linkTxt = "[GitHub]";
             var linkW = doc.getTextWidth(linkTxt);
             doc.textWithLink(linkTxt, pageW - margin - linkW, y, { url: proj.url });
 
-            y += 4.1;
+            y += isOnePage ? 3.4 : 4.1;
             doc.setFont("helvetica", "bold");
-            doc.setFontSize(8.4);
+            doc.setFontSize(isOnePage ? 7.8 : 8.4);
             doc.setTextColor(TEAL[0], TEAL[1], TEAL[2]);
             doc.text("Tech Stack: " + proj.stack, margin, y);
-            y += 4.3;
+            y += isOnePage ? 3.5 : 4.3;
 
             proj.bullets.forEach(function (b) {
               drawBullet(b);
             });
-            y += 1.4;
+            y += isOnePage ? 0.6 : 1.4;
           });
 
           // Education
           drawSectionTitle("Education");
-          ensureSpace(18);
+          ensureSpace(16);
           doc.setFont("helvetica", "bold");
-          doc.setFontSize(9.6);
+          doc.setFontSize(isOnePage ? 8.8 : 9.6);
           doc.setTextColor(NAVY[0], NAVY[1], NAVY[2]);
-          doc.text("Master of Science (M.Sc.) in Physics", margin, y);
+          doc.text("M.Sc. Physics - Savitribai Phule Pune University (Dada Patil Mahavidyalaya, Karjat)", margin, y);
           doc.setFont("helvetica", "bold");
-          doc.setFontSize(8.7);
+          doc.setFontSize(isOnePage ? 8 : 8.7);
           doc.setTextColor(MUTED[0], MUTED[1], MUTED[2]);
           doc.text("2019 - 2021", pageW - margin, y, { align: "right" });
-          y += 4.2;
-          doc.setFont("helvetica", "normal");
-          doc.setFontSize(8.9);
-          doc.setTextColor(BODY[0], BODY[1], BODY[2]);
-          doc.text("Savitribai Phule Pune University (Dada Patil Mahavidyalaya, Karjat)", margin, y);
 
-          y += 5.5;
+          y += isOnePage ? 4.1 : 5;
           doc.setFont("helvetica", "bold");
-          doc.setFontSize(9.6);
+          doc.setFontSize(isOnePage ? 8.8 : 9.6);
           doc.setTextColor(NAVY[0], NAVY[1], NAVY[2]);
-          doc.text("Bachelor of Science (B.Sc.) in Physics - First Class", margin, y);
+          doc.text("B.Sc. Physics (First Class; Mathematics & Chemistry) - Savitribai Phule Pune University", margin, y);
           doc.setFont("helvetica", "bold");
-          doc.setFontSize(8.7);
+          doc.setFontSize(isOnePage ? 8 : 8.7);
           doc.setTextColor(MUTED[0], MUTED[1], MUTED[2]);
           doc.text("2015 - 2018", pageW - margin, y, { align: "right" });
-          y += 4.2;
-          doc.setFont("helvetica", "normal");
-          doc.setFontSize(8.9);
-          doc.setTextColor(BODY[0], BODY[1], BODY[2]);
-          doc.text("Savitribai Phule Pune University  |  Subsidiary Subjects: Mathematics & Chemistry", margin, y);
-          y += 4.5;
+          y += isOnePage ? 3.2 : 4.5;
 
           // Certifications & Recognition
-          drawSectionTitle("Verified Certifications & Recognition");
-          var certs = [
-            "Executive Post Graduate Certification in Data Science & AI - iHUB DivyaSampark @ IIT Roorkee & Intellipaat (Credential ID: IPTIH2411264)",
-            "Data Science Certification - Intellipaat Software Solutions (Credential ID: 31679-912380-248015)",
-            "Power BI Data Methods - LinkedIn Learning / Project Management Institute (PMI #4101)",
-            "Core Data Analytics Specializations - Intellipaat (Advance Microsoft Excel, Microsoft SQL, Power BI, Python for Data Science, Apache Spark)",
-            "Banking & Financial Domain Certifications - Tata Consultancy Services (US Banking, Retail Banking, Anti-Money Laundering, Cards Fraud, General Insurance Foundation)",
-            "Award: Service & Commitment Award - Tata Consultancy Services (January 6, 2023) for operational excellence and process accuracy in Consumer Lending",
-            "Languages: English, Hindi, Marathi"
-          ];
+          drawSectionTitle("Certifications & Recognition");
+          var certs = isOnePage
+            ? [
+                "Executive PG Certification in Data Science & AI - iHUB DivyaSampark @ IIT Roorkee & Intellipaat (ID: IPTIH2411264, tih.iitr.ac.in)",
+                "Data Science Certification (Intellipaat, ID: 31679-912380-248015)  |  Power BI Data Methods (LinkedIn Learning / PMI #4101)",
+                "TCS Financial Domain Certs (US Banking, Retail Banking, AML, Cards Fraud)  |  Service & Commitment Award (TCS, Jan 2023)  |  Languages: English, Hindi, Marathi"
+              ]
+            : [
+                "Executive Post Graduate Certification in Data Science & AI - iHUB DivyaSampark @ IIT Roorkee & Intellipaat (Credential ID: IPTIH2411264, verify at tih.iitr.ac.in)",
+                "Data Science Certification - Intellipaat Software Solutions (Credential ID: 31679-912380-248015)",
+                "Power BI Data Methods - LinkedIn Learning / Project Management Institute (PMI #4101)",
+                "Core Data Analytics Specializations - Intellipaat (Advance Microsoft Excel, Microsoft SQL, Power BI, Python for Data Science, Apache Spark)",
+                "Banking & Financial Domain Certifications - Tata Consultancy Services (US Banking, Retail Banking, Anti-Money Laundering, Cards Fraud, General Insurance Foundation)",
+                "Award: Service & Commitment Award - Tata Consultancy Services (January 6, 2023) for operational excellence and process accuracy in Consumer Lending",
+                "Languages: English, Hindi, Marathi"
+              ];
 
           certs.forEach(function (c) {
             drawBullet(c);
           });
 
-          // Page Numbers & Footer on Every Page
+          // Page Footer
           var totalPages = doc.getNumberOfPages();
           for (var p = 1; p <= totalPages; p++) {
             doc.setPage(p);
             doc.setDrawColor(RULE[0], RULE[1], RULE[2]);
             doc.setLineWidth(0.3);
-            doc.line(margin, pageH - 12, pageW - margin, pageH - 12);
+            doc.line(margin, pageH - 9.5, pageW - margin, pageH - 9.5);
             doc.setFont("helvetica", "normal");
-            doc.setFontSize(8);
+            doc.setFontSize(7.6);
             doc.setTextColor(MUTED[0], MUTED[1], MUTED[2]);
-            doc.text("Ajit Jadhav - Data Analyst Resume", margin, pageH - 7.5);
-            doc.text("Page " + p + " of " + totalPages, pageW - margin, pageH - 7.5, { align: "right" });
+            doc.text("Ajit Jadhav - Data Analyst Resume  |  ajitjadhav11.github.io", margin, pageH - 5.5);
+            doc.text("Page " + p + " of " + totalPages, pageW - margin, pageH - 5.5, { align: "right" });
           }
 
-          doc.save("Ajit_Jadhav_Data_Analyst_Resume.pdf");
+          var filename = isOnePage
+            ? "Ajit_Jadhav_Data_Analyst_Resume_1Page.pdf"
+            : "Ajit_Jadhav_Data_Analyst_Resume_Full.pdf";
+          doc.save(filename);
+          trackEvent("resume_pdf_download", { pdf_version: mode });
 
           if (triggerBtn) {
             triggerBtn.textContent = "PDF Downloaded!";
@@ -2224,12 +2497,15 @@
 
       document.querySelectorAll("[data-download-pdf]").forEach(function (btn) {
         btn.addEventListener("click", function () {
-          generateResumePDF(btn);
+          generateResumePDF(btn.getAttribute("data-download-pdf") || "onepage", btn);
         });
       });
 
-      // Connect With Me Form (opens pre-filled email to 11.ajitj@gmail.com)
+      /* =====================================================================
+         7. Connect Form — Submits Silently to Google Forms
+         ===================================================================== */
       var connectForm = document.getElementById("connectForm");
+      var sendBtn = document.getElementById("sendBtn");
       var formStatus = document.getElementById("formStatus");
 
       if (connectForm) {
@@ -2246,30 +2522,60 @@
             return;
           }
 
-          var bodyText =
-            "Hi Ajit,\n\n" +
-            message +
-            "\n\n---\nFrom: " + name +
-            "\nReply Email: " + email;
+          sendBtn.disabled = true;
+          sendBtn.textContent = "Sending...";
+          formStatus.style.color = "var(--muted)";
+          formStatus.textContent = "Submitting your message...";
 
-          var mailtoUrl =
-            "mailto:11.ajitj@gmail.com?subject=" +
-            encodeURIComponent(subject) +
-            "&body=" +
-            encodeURIComponent(bodyText);
+          var payload = new URLSearchParams();
+          payload.append(CONFIG.GOOGLE_FORM_FIELDS.name, name);
+          payload.append(CONFIG.GOOGLE_FORM_FIELDS.email, email);
+          payload.append(CONFIG.GOOGLE_FORM_FIELDS.subject, subject);
+          payload.append(CONFIG.GOOGLE_FORM_FIELDS.message, message);
 
-          formStatus.style.color = "var(--accent)";
-          formStatus.textContent = "Opening your email app to send the message to Ajit...";
-          window.location.href = mailtoUrl;
+          fetch(CONFIG.GOOGLE_FORM_ACTION, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: payload.toString()
+          })
+            .then(function () {
+              formStatus.style.color = "var(--accent)";
+              formStatus.textContent = "Message sent! Thank you — Ajit will respond shortly.";
+              connectForm.reset();
+              trackEvent("contact_form_submit", { method: "google_form" });
+            })
+            .catch(function () {
+              formStatus.style.color = "var(--amber-text)";
+              formStatus.textContent = "Network issue — please email 11.ajitj@gmail.com directly.";
+            })
+            .finally(function () {
+              sendBtn.disabled = false;
+              sendBtn.textContent = "Send Message";
+            });
         });
       }
 
-      // Client-side copy / inspect deterrents (keeps form inputs usable)
+      /* =====================================================================
+         8. Client-Side Copy / Inspect Deterrents (Keeps Inputs & Copy Buttons Usable)
+         ===================================================================== */
       function isEditableTarget(el) {
         return el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA");
       }
 
       document.addEventListener("contextmenu", function (e) {
+        if (!isEditableTarget(e.target)) {
+          e.preventDefault();
+        }
+      });
+
+      document.addEventListener("copy", function (e) {
+        if (!allowProgrammaticCopy && !isEditableTarget(e.target)) {
+          e.preventDefault();
+        }
+      });
+
+      document.addEventListener("cut", function (e) {
         if (!isEditableTarget(e.target)) {
           e.preventDefault();
         }
