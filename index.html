@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ajit Jadhav | Data Analyst Portfolio &amp; Resume</title>
-  <meta name="description" content="Data Analyst portfolio and resume for Ajit Jadhav — SQL, Power BI, Python, and Advanced Excel." />
+  <meta name="description" content="Data Analyst portfolio of Ajit Jadhav — 5+ years in data auditing, QA, and reconciliation (TCS, Yardi) with expertise in SQL Server, Power BI, Python, and Advanced Excel." />
   <style>
     :root {
       --bg: #f8fafc;
@@ -18,6 +18,9 @@
       --primary-soft: #eff6ff;
       --accent: #0f766e;
       --accent-soft: #f0fdfa;
+      --amber-bg: #fffbeb;
+      --amber-text: #b45309;
+      --amber-border: #fde68a;
       --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
       --radius: 14px;
     }
@@ -54,18 +57,18 @@
       color: var(--primary-dark);
     }
 
-    /* Navigation */
+    /* Sticky Header */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
 
     .nav-wrap {
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 14px 20px;
       display: flex;
@@ -76,7 +79,7 @@
 
     .brand {
       font-weight: 800;
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       color: var(--text);
       letter-spacing: -0.02em;
     }
@@ -88,12 +91,12 @@
     nav {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 18px;
       flex-wrap: wrap;
     }
 
     nav a {
-      font-size: 0.92rem;
+      font-size: 0.91rem;
       font-weight: 600;
       color: var(--muted);
     }
@@ -108,7 +111,7 @@
       border: none;
       padding: 8px 16px;
       border-radius: 8px;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       font-weight: 600;
       cursor: pointer;
       transition: background 0.2s ease;
@@ -118,746 +121,22 @@
       background: var(--primary-dark);
     }
 
-    /* Layout */
+    /* Main Container */
     main {
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 36px 20px 72px;
+      padding: 34px 20px 72px;
     }
 
     section {
-      margin-bottom: 44px;
+      margin-bottom: 46px;
     }
 
     .section-title {
-      font-size: 1.35rem;
+      font-size: 1.38rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       margin-bottom: 18px;
       display: flex;
       align-items: center;
       gap: 10px;
-    }
-
-    .section-title::before {
-      content: "";
-      width: 5px;
-      height: 22px;
-      border-radius: 4px;
-      background: var(--primary);
-      display: inline-block;
-    }
-
-    /* Hero */
-    .hero {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-      color: #ffffff;
-      border-radius: 18px;
-      padding: 40px 36px;
-      box-shadow: var(--shadow);
-      margin-bottom: 32px;
-    }
-
-    .hero-badge {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #e0f2fe;
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-
-    .hero h1 {
-      font-size: clamp(2rem, 4vw, 2.75rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-      margin-bottom: 8px;
-    }
-
-    .hero-role {
-      font-size: 1.15rem;
-      color: #bfdbfe;
-      font-weight: 600;
-      margin-bottom: 16px;
-    }
-
-    .hero-summary {
-      max-width: 780px;
-      color: #e2e8f0;
-      font-size: 0.98rem;
-      margin-bottom: 24px;
-    }
-
-    .contact-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .contact-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #ffffff;
-      padding: 8px 14px;
-      border-radius: 9px;
-      font-size: 0.88rem;
-      font-weight: 500;
-    }
-
-    .contact-pill:hover {
-      background: rgba(255, 255, 255, 0.22);
-      color: #ffffff;
-    }
-
-    /* Metrics Strip */
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 16px;
-      margin-bottom: 40px;
-    }
-
-    .metric-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      box-shadow: var(--shadow);
-    }
-
-    .metric-value {
-      font-size: 1.45rem;
-      font-weight: 800;
-      color: var(--primary);
-      line-height: 1.2;
-    }
-
-    .metric-label {
-      font-size: 0.86rem;
-      color: var(--muted);
-      margin-top: 4px;
-      font-weight: 500;
-    }
-
-    /* Skills */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-
-    .filter-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .filter-btn:hover,
-    .filter-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #ffffff;
-    }
-
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 16px;
-    }
-
-    .skill-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
-    }
-
-    .skill-card.hidden {
-      display: none;
-    }
-
-    .skill-card h3 {
-      font-size: 1rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-      color: var(--text);
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .tag {
-      background: var(--primary-soft);
-      color: var(--primary-dark);
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 7px;
-    }
-
-    /* Projects */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 18px;
-    }
-
-    .project-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .project-card h3 {
-      font-size: 1.06rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-      color: var(--text);
-    }
-
-    .project-stack {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    .stack-pill {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid #ccfbf1;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-
-    .project-card ul,
-    .exp-card ul {
-      padding-left: 18px;
-      color: var(--muted);
-      font-size: 0.93rem;
-    }
-
-    .project-card li,
-    .exp-card li {
-      margin-bottom: 6px;
-    }
-
-    .project-link {
-      font-size: 0.88rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    /* Experience */
-    .timeline {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .exp-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--primary);
-      border-radius: var(--radius);
-      padding: 22px 24px;
-      box-shadow: var(--shadow);
-    }
-
-    .exp-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .exp-role {
-      font-size: 1.08rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .exp-org {
-      font-size: 0.94rem;
-      font-weight: 600;
-      color: var(--primary);
-    }
-
-    .exp-date {
-      background: var(--surface-alt);
-      color: var(--muted);
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    /* Education & Certifications */
-    .two-col {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 18px;
-    }
-
-    .info-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px 24px;
-      box-shadow: var(--shadow);
-    }
-
-    .edu-item {
-      padding-bottom: 14px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .edu-item:last-child {
-      padding-bottom: 0;
-      margin-bottom: 0;
-      border-bottom: none;
-    }
-
-    .edu-degree {
-      font-weight: 700;
-      font-size: 1rem;
-      color: var(--text);
-    }
-
-    .edu-school {
-      font-size: 0.92rem;
-      color: var(--muted);
-    }
-
-    .cert-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .cert-list li {
-      padding-left: 14px;
-      border-left: 3px solid var(--accent);
-      font-size: 0.93rem;
-      color: var(--text);
-    }
-
-    .cert-sub {
-      display: block;
-      font-size: 0.83rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    footer {
-      text-align: center;
-      padding: 24px 20px;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.86rem;
-      background: var(--surface);
-    }
-
-    /* Print / Save PDF formatting */
-    @media print {
-      header,
-      .filter-bar,
-      .btn-print {
-        display: none !important;
-      }
-
-      body {
-        background: #ffffff;
-        color: #000000;
-      }
-
-      .hero {
-        background: #0f172a !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-        padding: 24px;
-      }
-
-      .skill-card.hidden {
-        display: block !important;
-      }
-
-      .metric-card,
-      .skill-card,
-      .project-card,
-      .exp-card,
-      .info-card {
-        box-shadow: none;
-        break-inside: avoid;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .hero {
-        padding: 28px 22px;
-      }
-
-      nav {
-        gap: 12px;
-      }
-    }
-  </style>
-</head>
-<body oncontextmenu="return false;" oncopy="return false;" oncut="return false;" ondragstart="return false;">
-
-  <header>
-    <div class="nav-wrap">
-      <div class="brand">Ajit <span>Jadhav</span></div>
-      <nav aria-label="Primary Navigation">
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#education">Education</a>
-        <button type="button" class="btn-print" onclick="window.print()">Print / Save PDF</button>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <!-- Hero -->
-    <section class="hero" aria-label="Introduction">
-      <div class="hero-badge">Open to Full-Time Data Analyst Roles &bull; Pune / Remote</div>
-      <h1>Ajit Jadhav</h1>
-      <div class="hero-role">Data Analyst &mdash; SQL &bull; Power BI &bull; Python &bull; Advanced Excel</div>
-      <p class="hero-summary">
-        Data Analyst with 5 years of corporate experience in data auditing, quality assurance, and reconciliation at TCS and Yardi, transitioning full-time into analytics. Completed a 12-month Executive PG Certification in Data Science &amp; AI (IIT Roorkee iHUB DivyaSampark with Intellipaat) with four end-to-end projects across SQL Server, Power BI, and Python. M.Sc. in Physics with a strong foundation in spotting data discrepancies, validating large datasets, and delivering clear business reporting.
-      </p>
-      <div class="contact-bar">
-        <span class="contact-pill">Pune, Maharashtra, India</span>
-        <a class="contact-pill" href="tel:+919764974958">+91 9764974958</a>
-        <a class="contact-pill" href="mailto:11.ajitj@gmail.com">11.ajitj@gmail.com</a>
-        <a class="contact-pill" href="https://www.linkedin.com/in/ajitjadhav11/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a class="contact-pill" href="https://github.com/ajitjadhav11" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </div>
-    </section>
-
-    <!-- Highlights -->
-    <div class="metrics-grid">
-      <div class="metric-card">
-        <div class="metric-value">5+ Years</div>
-        <div class="metric-label">Data Auditing, QA &amp; Reconciliation (TCS &amp; Yardi)</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-value">4 Projects</div>
-        <div class="metric-label">End-to-End SQL Server, Power BI &amp; Python Builds</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-value">IIT Roorkee</div>
-        <div class="metric-label">Executive PG Cert in Data Science &amp; AI (iHUB)</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-value">M.Sc. Physics</div>
-        <div class="metric-label">Savitribai Phule Pune University</div>
-      </div>
-    </div>
-
-    <!-- Skills -->
-    <section id="skills">
-      <h2 class="section-title">Technical Skills</h2>
-      <div class="filter-bar" role="tablist" aria-label="Filter skills by category">
-        <button type="button" class="filter-btn active" data-filter="all">All Skills</button>
-        <button type="button" class="filter-btn" data-filter="sql">SQL &amp; Databases</button>
-        <button type="button" class="filter-btn" data-filter="bi">BI &amp; Visualization</button>
-        <button type="button" class="filter-btn" data-filter="python">Python</button>
-        <button type="button" class="filter-btn" data-filter="excel">Excel &amp; Tools</button>
-      </div>
-
-      <div class="skills-grid">
-        <div class="skill-card" data-category="sql">
-          <h3>Databases &amp; SQL</h3>
-          <div class="tags">
-            <span class="tag">SQL Server (T-SQL)</span>
-            <span class="tag">MySQL</span>
-            <span class="tag">PostgreSQL</span>
-            <span class="tag">Joins &amp; Subqueries</span>
-            <span class="tag">CTEs</span>
-            <span class="tag">Window Functions</span>
-            <span class="tag">Stored Procedures</span>
-            <span class="tag">Triggers</span>
-          </div>
-        </div>
-
-        <div class="skill-card" data-category="bi">
-          <h3>BI &amp; Visualization</h3>
-          <div class="tags">
-            <span class="tag">Power BI</span>
-            <span class="tag">DAX</span>
-            <span class="tag">Power Query</span>
-            <span class="tag">Data Modeling</span>
-            <span class="tag">Row-Level Security (RLS)</span>
-            <span class="tag">Matplotlib</span>
-            <span class="tag">Seaborn</span>
-          </div>
-        </div>
-
-        <div class="skill-card" data-category="python">
-          <h3>Python &amp; Analytics</h3>
-          <div class="tags">
-            <span class="tag">Pandas</span>
-            <span class="tag">NumPy</span>
-            <span class="tag">Scikit-Learn</span>
-            <span class="tag">Exploratory Data Analysis</span>
-            <span class="tag">Regression Modeling</span>
-          </div>
-        </div>
-
-        <div class="skill-card" data-category="excel">
-          <h3>Excel, Reporting &amp; Tools</h3>
-          <div class="tags">
-            <span class="tag">Pivot Tables</span>
-            <span class="tag">XLOOKUP / VLOOKUP</span>
-            <span class="tag">INDEX / MATCH</span>
-            <span class="tag">Data Validation</span>
-            <span class="tag">Reconciliation</span>
-            <span class="tag">KPI Tracking</span>
-            <span class="tag">Git &amp; GitHub</span>
-            <span class="tag">Jupyter Notebook</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Projects -->
-    <section id="projects">
-      <h2 class="section-title">Analytics Projects</h2>
-      <div class="projects-grid">
-        <article class="project-card">
-          <div>
-            <h3>Retail Sales Forecasting &amp; Demand Analysis</h3>
-            <div class="project-stack">
-              <span class="stack-pill">Python</span>
-              <span class="stack-pill">Scikit-Learn</span>
-              <span class="stack-pill">Pandas</span>
-            </div>
-            <ul>
-              <li>Built a regression model to forecast weekly sales for 45 retail stores over a 12-week horizon.</li>
-              <li>Analyzed how CPI, unemployment, and fuel price relate to store sales to support inventory planning.</li>
-            </ul>
-          </div>
-          <a class="project-link" href="https://github.com/ajitjadhav11" target="_blank" rel="noopener noreferrer">View on GitHub &rarr;</a>
-        </article>
-
-        <article class="project-card">
-          <div>
-            <h3>Admissions &amp; Superstore Sales Dashboard</h3>
-            <div class="project-stack">
-              <span class="stack-pill">Power BI</span>
-              <span class="stack-pill">DAX</span>
-              <span class="stack-pill">Excel</span>
-            </div>
-            <ul>
-              <li>Built a Power BI dashboard combining multi-year retail sales and university admissions data.</li>
-              <li>Wrote DAX measures and KPI cards for year-over-year growth, seasonality, and demographic breakdowns.</li>
-            </ul>
-          </div>
-          <a class="project-link" href="https://github.com/ajitjadhav11" target="_blank" rel="noopener noreferrer">View on GitHub &rarr;</a>
-        </article>
-
-        <article class="project-card">
-          <div>
-            <h3>SQL Capstone: Database Design &amp; Analytics</h3>
-            <div class="project-stack">
-              <span class="stack-pill">SQL Server</span>
-              <span class="stack-pill">T-SQL</span>
-            </div>
-            <ul>
-              <li>Designed a multi-table relational schema with foreign key constraints for enterprise reporting.</li>
-              <li>Wrote T-SQL using joins, CTEs, window functions, and aggregations; built stored procedures and logging triggers.</li>
-            </ul>
-          </div>
-          <a class="project-link" href="https://github.com/ajitjadhav11" target="_blank" rel="noopener noreferrer">View on GitHub &rarr;</a>
-        </article>
-
-        <article class="project-card">
-          <div>
-            <h3>Restaurant Revenue &amp; Operations Analysis</h3>
-            <div class="project-stack">
-              <span class="stack-pill">Python</span>
-              <span class="stack-pill">Pandas</span>
-              <span class="stack-pill">Seaborn</span>
-            </div>
-            <ul>
-              <li>Analyzed sales and footfall data to identify top revenue drivers and peak operating hours.</li>
-              <li>Delivered data-backed staffing and operational recommendations using visual trend analysis.</li>
-            </ul>
-          </div>
-          <a class="project-link" href="https://github.com/ajitjadhav11/Restaurant-Revenue-Prediction" target="_blank" rel="noopener noreferrer">View Repository &rarr;</a>
-        </article>
-      </div>
-    </section>
-
-    <!-- Experience -->
-    <section id="experience">
-      <h2 class="section-title">Professional Experience</h2>
-      <div class="timeline">
-        <article class="exp-card">
-          <div class="exp-header">
-            <div>
-              <div class="exp-role">Data Science Training &amp; Internship (Unpaid)</div>
-              <div class="exp-org">Intellipaat Software Solutions</div>
-            </div>
-            <span class="exp-date">Apr 2025 &ndash; Apr 2026</span>
-          </div>
-          <ul>
-            <li>Completed the Executive Post Graduate Certification in Data Science &amp; AI (iHUB DivyaSampark, IIT Roorkee).</li>
-            <li>Trained hands-on in SQL, Power BI, Python, statistics, and machine learning; built four end-to-end analytics projects.</li>
-          </ul>
-        </article>
-
-        <article class="exp-card">
-          <div class="exp-header">
-            <div>
-              <div class="exp-role">Associate Compliance Auditor</div>
-              <div class="exp-org">Yardi Software India Pvt. Ltd., Pune</div>
-            </div>
-            <span class="exp-date">Sep 2023 &ndash; Apr 2025</span>
-          </div>
-          <ul>
-            <li>Validated and reconciled tenant datasets and audit trails to meet federal HUD compliance guidelines.</li>
-            <li>Built Excel reconciliation models (pivot tables, nested lookups, validation rules) that reduced reporting discrepancies.</li>
-            <li>Worked with engineering and data operations teams to improve compliance data collection and accuracy.</li>
-            <li>Audited documentation across multi-property real estate portfolios and resolved recurring data anomalies.</li>
-          </ul>
-        </article>
-
-        <article class="exp-card">
-          <div class="exp-header">
-            <div>
-              <div class="exp-role">Process Associate, Consumer Lending</div>
-              <div class="exp-org">Tata Consultancy Services (TCS), Pune</div>
-            </div>
-            <span class="exp-date">Jan 2020 &ndash; Jul 2023</span>
-          </div>
-          <ul>
-            <li>Verified high-volume auto loan application data: credit metrics, member records, and Loan-to-Value (LTV) ratios against underwriting guidelines.</li>
-            <li>Ran quality audits to catch discrepancies between applicant files and dealership records, reducing financial risk.</li>
-            <li>Maintained high accuracy across thousands of loan records under daily production deadlines.</li>
-            <li>Received the <strong>Service &amp; Commitment Award (January 2023)</strong> for process accuracy and performance.</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <!-- Education & Certifications -->
-    <section id="education">
-      <h2 class="section-title">Education &amp; Certifications</h2>
-      <div class="two-col">
-        <div class="info-card">
-          <h3 style="margin-bottom: 14px; font-size: 1.05rem;">Education</h3>
-          <div class="edu-item">
-            <div class="edu-degree">M.Sc. Physics</div>
-            <div class="edu-school">Savitribai Phule Pune University &bull; 2019 &ndash; 2021</div>
-          </div>
-          <div class="edu-item">
-            <div class="edu-degree">B.Sc. Physics</div>
-            <div class="edu-school">Savitribai Phule Pune University &bull; 2015 &ndash; 2018</div>
-            <div class="edu-school">First Class; subsidiary subjects: Mathematics and Chemistry</div>
-          </div>
-        </div>
-
-        <div class="info-card">
-          <h3 style="margin-bottom: 14px; font-size: 1.05rem;">Certifications</h3>
-          <ul class="cert-list">
-            <li>
-              Executive PG Certification in Data Science &amp; AI
-              <span class="cert-sub">iHUB DivyaSampark @ IIT Roorkee &amp; Intellipaat</span>
-            </li>
-            <li>
-              Data Science Certification &amp; Power BI Data Methods
-              <span class="cert-sub">Intellipaat &bull; LinkedIn Learning</span>
-            </li>
-            <li>
-              Banking &amp; Financial Domain Certifications
-              <span class="cert-sub">US Banking, Retail Banking, AML, Cards Fraud &mdash; TCS</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    &copy; 2026 Ajit Jadhav &bull; Data Analyst Portfolio &bull; Pune, Maharashtra, India
-  </footer>
-
-  <script>
-    (function () {
-      // Read-only skill category filter
-      var buttons = document.querySelectorAll(".filter-btn");
-      var cards = document.querySelectorAll(".skill-card");
-
-      buttons.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          buttons.forEach(function (b) { b.classList.remove("active"); });
-          btn.classList.add("active");
-          var target = btn.getAttribute("data-filter");
-
-          cards.forEach(function (card) {
-            if (target === "all" || card.getAttribute("data-category") === target) {
-              card.classList.remove("hidden");
-            } else {
-              card.classList.add("hidden");
-            }
-          });
-        });
-      });
-
-      // Deter casual copying, right-clicking, and view-source shortcuts
-      document.addEventListener("contextmenu", function (e) {
-        e.preventDefault();
-      });
-
-      document.addEventListener("keydown", function (e) {
-        var key = e.key ? e.key.toLowerCase() : "";
-        var ctrlOrMeta = e.ctrlKey || e.metaKey;
-
-        if (
-          e.key === "F12" ||
-          (ctrlOrMeta && (key === "u" || key === "s" || key === "c" || key === "x")) ||
-          (ctrlOrMeta && e.shiftKey && (key === "i" || key === "j" || key === "c"))
-        ) {
-          e.preventDefault();
-          return false;
-        }
-      });
-    })();
-  </script>
-</body>
-</html>
